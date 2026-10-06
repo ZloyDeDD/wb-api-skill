@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-09-29T15:44:28+00:00",
+ "generated_at": "2026-10-06T13:13:07+00:00",
  "files": [
   {
    "file": "01-general.yaml",
@@ -11,13 +11,13 @@
    "file": "02-items.yaml",
    "title": "Работа с товарами",
    "version": "items",
-   "endpoints": 52
+   "endpoints": 55
   },
   {
    "file": "03-orders-fbs.yaml",
    "title": "Заказы FBS",
    "version": "order",
-   "endpoints": 47
+   "endpoints": 46
   },
   {
    "file": "04-orders-dbw.yaml",
@@ -346,6 +346,63 @@
     "service"
    ],
    "readonly": false,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "1e69d6b502eb90c8",
+   "method": "GET",
+   "path": "/api/content/v2/directory/okpd",
+   "hosts": [
+    "content-api.wildberries.ru"
+   ],
+   "file": "02-items.yaml",
+   "section": "Работа с товарами",
+   "tags": [
+    "Категории, предметы и характеристики"
+   ],
+   "summary": "Код ОКПД2 предмета",
+   "operationId": "getV2DirectoryOkpd",
+   "category": "content",
+   "tokens": [],
+   "readonly": true,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "128f55a11596b4d7",
+   "method": "GET",
+   "path": "/api/content/v2/directory/okpd/all",
+   "hosts": [
+    "content-api.wildberries.ru"
+   ],
+   "file": "02-items.yaml",
+   "section": "Работа с товарами",
+   "tags": [
+    "Категории, предметы и характеристики"
+   ],
+   "summary": "Список кодов ОКПД2",
+   "operationId": "getV2DirectoryOkpdAll",
+   "category": "content",
+   "tokens": [],
+   "readonly": true,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "8c61c7eeb972f625",
+   "method": "GET",
+   "path": "/api/content/v2/directory/tnved/all",
+   "hosts": [
+    "content-api.wildberries.ru"
+   ],
+   "file": "02-items.yaml",
+   "section": "Работа с товарами",
+   "tags": [
+    "Категории, предметы и характеристики"
+   ],
+   "summary": "Список кодов ТН ВЭД",
+   "operationId": "getV2DirectoryTnvedAll",
+   "category": "content",
+   "tokens": [],
+   "readonly": true,
    "deprecated": false
   },
   {
@@ -909,7 +966,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3cd3aedcd75cbf99",
+   "fingerprint": "238d664d239473a2",
    "method": "POST",
    "path": "/content/v2/cards/update",
    "hosts": [
@@ -929,7 +986,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e795a579d09f8c97",
+   "fingerprint": "a7879bdf77a2fa59",
    "method": "POST",
    "path": "/content/v2/cards/upload",
    "hosts": [
@@ -949,7 +1006,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5c8b84094be921e4",
+   "fingerprint": "e9080feed7791d16",
    "method": "POST",
    "path": "/content/v2/cards/upload/add",
    "hosts": [
@@ -1049,7 +1106,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "677b71e2f237977e",
+   "fingerprint": "214b86cbdf988d23",
    "method": "GET",
    "path": "/content/v2/directory/tnved",
    "hosts": [
@@ -1061,7 +1118,7 @@
    "tags": [
     "Категории, предметы и характеристики"
    ],
-   "summary": "ТНВЭД-код",
+   "summary": "Код ТН ВЭД предмета",
    "operationId": "getV2DirectoryTnved",
    "category": "content",
    "tokens": [],
@@ -1089,7 +1146,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1a96f00b572ee8aa",
+   "fingerprint": "3c620d806b709b4a",
    "method": "POST",
    "path": "/content/v2/get/cards/list",
    "hosts": [
@@ -1109,7 +1166,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "54fe99ff330896b9",
+   "fingerprint": "93ca392db7096ffe",
    "method": "POST",
    "path": "/content/v2/get/cards/trash",
    "hosts": [
@@ -1367,7 +1424,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "de9e0541159289d1",
+   "fingerprint": "c54233205c927e82",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns",
    "hosts": [
@@ -1482,7 +1539,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f43751523341c6d1",
+   "fingerprint": "94b027842d567e5d",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/shipping-points",
    "hosts": [
@@ -1501,7 +1558,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f85656a8c2e8f94f",
+   "fingerprint": "b96a7ffb5276bd9a",
    "method": "PATCH",
    "path": "/api/marketplace/v3/fbs/supplies/shipping-method",
    "hosts": [
@@ -1536,25 +1593,6 @@
    "category": "marketplace",
    "tokens": [],
    "readonly": true,
-   "deprecated": false
-  },
-  {
-   "fingerprint": "1cbbc6a447fd63e9",
-   "method": "PATCH",
-   "path": "/api/marketplace/v3/fbs/supplies/waybill",
-   "hosts": [
-    "marketplace-api.wildberries.ru"
-   ],
-   "file": "03-orders-fbs.yaml",
-   "section": "Заказы FBS",
-   "tags": [
-    "Поставки FBS"
-   ],
-   "summary": "Установить ID ЭТрН поставок",
-   "operationId": "patchV3FbsSuppliesWaybill",
-   "category": "marketplace",
-   "tokens": [],
-   "readonly": false,
    "deprecated": false
   },
   {
@@ -5234,7 +5272,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "caecca9cad0f5b77",
+   "fingerprint": "e560b3e99b1b39bb",
    "method": "GET",
    "path": "/api/v2/nm-report/downloads/file/{downloadId}",
    "hosts": [
@@ -5462,7 +5500,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "051e07622dda7ca1",
+   "fingerprint": "548723d3277db908",
    "method": "GET",
    "path": "/api/analytics/v1/item-returns",
    "hosts": [
@@ -5728,7 +5766,7 @@
    "deprecated": true
   },
   {
-   "fingerprint": "3cf5bdf9c633215a",
+   "fingerprint": "27f27ddeda48f42d",
    "method": "GET",
    "path": "/api/v1/analytics/region-sale",
    "hosts": [
@@ -5744,7 +5782,7 @@
    "category": "contentanalytics",
    "tokens": [],
    "readonly": true,
-   "deprecated": false
+   "deprecated": true
   },
   {
    "fingerprint": "1f5fe8ea4f50144f",

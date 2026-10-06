@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-09-29T15:44:32+00:00",
- "snapshot_date": "2026-09-29",
+ "updated_at": "2026-10-06T13:13:11+00:00",
+ "snapshot_date": "2026-10-06",
  "source": "dev.wildberries.ru",
- "endpoint_count": 305,
- "previous_endpoint_count": 294,
+ "endpoint_count": 307,
+ "previous_endpoint_count": 305,
  "file_count": 13,
  "changes": {
-  "added": 11,
-  "removed": 0,
-  "changed": 294,
+  "added": 3,
+  "removed": 1,
+  "changed": 12,
   "new_sections": 0,
   "gone_sections": 0
  },
@@ -19,20 +19,20 @@
    "bytes": 81975
   },
   "02-items.yaml": {
-   "sha256": "05780de0f1272a4a51559f75f9358af6f78967309e83b212e6fdcb2fcebe5266",
-   "bytes": 432874
+   "sha256": "593e6c7b5a56c82465d1b86b85c93e22808cc81686808648a1a29eb7ae87388e",
+   "bytes": 468294
   },
   "03-orders-fbs.yaml": {
-   "sha256": "568976681019e2c593bbcdb676feeaae95ff6d2edcacf1ad578460e313f1e6ab",
-   "bytes": 313560
+   "sha256": "dc3a4b37c62038b3eedd1ff423700b935fd2bd6651ec00a8de69dca6161812e0",
+   "bytes": 305815
   },
   "04-orders-dbw.yaml": {
-   "sha256": "86f06290d66f23f3bddc0b1ed8afdd46c38d15e80e9ce8592e9038c97056cddc",
-   "bytes": 115459
+   "sha256": "9a25a4b1790ddbf25d2528d41c1ea1c5eba9d078cafb3244613d796b681980f9",
+   "bytes": 115461
   },
   "05-dbs.yaml": {
-   "sha256": "a4cc68d4ef3c23327fad7f10aabdb04ed2bcfca8f909a09030bb92759aa9e430",
-   "bytes": 150057
+   "sha256": "d9a5fdbb0592267e8871fd430377809404d741c60cb706c6691bf77518767ebb",
+   "bytes": 151054
   },
   "06-in-store-pickup.yaml": {
    "sha256": "18646e8dd95406153564b08da224327062fe5ebcf67a02acb4684e149567895e",
@@ -55,12 +55,12 @@
    "bytes": 44427
   },
   "11-analytics.yaml": {
-   "sha256": "ea23ef2bad29683902fef3e5dd98847c453488db0f9dbd1aa9ab334d14c856c2",
-   "bytes": 294894
+   "sha256": "195be4460bf7f8fa4c3cd6108418bb13b08f75f9784a3b7e4f808045e9d0831e",
+   "bytes": 294407
   },
   "12-reports.yaml": {
-   "sha256": "ad7a73c545770a7ea4292a7c45dd050f0a2f545dc85b107699d6b20b553fe080",
-   "bytes": 166425
+   "sha256": "c3e24484e4f3544d91feda141eccfc5d54662d3c09225cb329d3aaf7b09d1a0b",
+   "bytes": 166185
   },
   "13-finances.yaml": {
    "sha256": "3eae3c64f7147b079208aee14fb06efe2426a8bbdc7ef3d19a55d3b1bb313045",
