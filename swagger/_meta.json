@@ -1,70 +1,70 @@
 {
- "updated_at": "2026-10-06T13:13:11+00:00",
- "snapshot_date": "2026-10-06",
+ "updated_at": "2026-11-09T11:19:02+00:00",
+ "snapshot_date": "2026-11-09",
  "source": "dev.wildberries.ru",
- "endpoint_count": 307,
- "previous_endpoint_count": 305,
+ "endpoint_count": 310,
+ "previous_endpoint_count": 307,
  "file_count": 13,
  "changes": {
-  "added": 3,
+  "added": 4,
   "removed": 1,
-  "changed": 12,
+  "changed": 306,
   "new_sections": 0,
   "gone_sections": 0
  },
  "renamed_sections": [],
  "files": {
   "01-general.yaml": {
-   "sha256": "62824c52af6d8acd1f0674826d201e1e96ede0f2c37f883621d54125bc477972",
-   "bytes": 81975
+   "sha256": "a544b9999870a613f8c5ccba349a00857fd4b6b2496eacd0f95834a4048e9064",
+   "bytes": 129964
   },
   "02-items.yaml": {
-   "sha256": "593e6c7b5a56c82465d1b86b85c93e22808cc81686808648a1a29eb7ae87388e",
-   "bytes": 468294
+   "sha256": "d756dd4ac310c380543bf1fd0b70d24336162c447ebd76bea67cb71635c5aa25",
+   "bytes": 489870
   },
   "03-orders-fbs.yaml": {
-   "sha256": "dc3a4b37c62038b3eedd1ff423700b935fd2bd6651ec00a8de69dca6161812e0",
-   "bytes": 305815
+   "sha256": "8e84bd8768d8a20d3ac724172dfe07d9ea2339ca5829cd9788dc39cf6577b124",
+   "bytes": 336166
   },
   "04-orders-dbw.yaml": {
-   "sha256": "9a25a4b1790ddbf25d2528d41c1ea1c5eba9d078cafb3244613d796b681980f9",
-   "bytes": 115461
+   "sha256": "9026e34186403deeedf5adcadec8c085bc1e275b709e0d7badcf8fd046ee79cd",
+   "bytes": 121442
   },
   "05-dbs.yaml": {
-   "sha256": "d9a5fdbb0592267e8871fd430377809404d741c60cb706c6691bf77518767ebb",
-   "bytes": 151054
+   "sha256": "55bd05fb8d8e715fe6d31b76877f3e3911cf055ca20e27be790bdb7cc908f802",
+   "bytes": 158651
   },
   "06-in-store-pickup.yaml": {
-   "sha256": "18646e8dd95406153564b08da224327062fe5ebcf67a02acb4684e149567895e",
-   "bytes": 129120
+   "sha256": "2c0947bf017e68541589021d420e1327dee56817c52ddbb5308d6efce9e5bcfa",
+   "bytes": 133648
   },
   "07-orders-fbw.yaml": {
-   "sha256": "486d5d77b4987ceaab96b9a378fd489504c8ae8eb9599b3067b02e7b8ef6bada",
-   "bytes": 92487
+   "sha256": "516cafe01ad0899967d37261749e3d3c28d0ca87f340d94647f1fa38dfa5c191",
+   "bytes": 97426
   },
   "08-promotion.yaml": {
-   "sha256": "78a660f449ff8eef84aaf1e39c9db582d6360a8da5c664a223885f872559506c",
-   "bytes": 296081
+   "sha256": "95a6453775d9506ef91c5c8bb13c6d2e95f10ce234bae2a46c8de994096b0fe2",
+   "bytes": 313253
   },
   "09-communications.yaml": {
-   "sha256": "bb3d27b12d89e954bd2281e45929026b942f5272f4de07f81b93d6a8919fe51f",
-   "bytes": 198604
+   "sha256": "05eb382b27361dcfaf537cfe53acd5cea8a0a9f1f4bc048ae5cc1279f3ae5419",
+   "bytes": 207157
   },
   "10-rates.yaml": {
-   "sha256": "789bb55d329e33d44ad48b5a226d94c5f773b3754c132035c4e4a8e61ac549ec",
-   "bytes": 44427
+   "sha256": "50e55adf0584c81a14620afe8064fbe2b9a954b168f12aca350785a4bbce8d9e",
+   "bytes": 46815
   },
   "11-analytics.yaml": {
-   "sha256": "195be4460bf7f8fa4c3cd6108418bb13b08f75f9784a3b7e4f808045e9d0831e",
-   "bytes": 294407
+   "sha256": "18e46b9e629647fc5ab12fbc504383d7ae0d8cd796046fe08aa6cf4f3faecc75",
+   "bytes": 302725
   },
   "12-reports.yaml": {
-   "sha256": "c3e24484e4f3544d91feda141eccfc5d54662d3c09225cb329d3aaf7b09d1a0b",
-   "bytes": 166185
+   "sha256": "f1206c376439a8f80f7543e7f5b2591ce5d8f93b6ebfeb73a4e13f53f0e70cfd",
+   "bytes": 170311
   },
   "13-finances.yaml": {
-   "sha256": "3eae3c64f7147b079208aee14fb06efe2426a8bbdc7ef3d19a55d3b1bb313045",
-   "bytes": 91702
+   "sha256": "6998ea47923bb34d0db36fec9a9a225e85149a03849935092eb5523e9e74d7e2",
+   "bytes": 95767
   }
  }
 }

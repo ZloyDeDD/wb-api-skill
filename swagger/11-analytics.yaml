@@ -26,26 +26,145 @@ tags:
     x-displayName: Воронка продаж
     description: ''
     x-tagKey: salesFunnel
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+
+      <div class="description_ref">
+        Узнать, как использовать методы в бизнес-кейсах, можно в <a href="/knowledge-base/articles/019d49a3-fb9a-7c0c-9372-17d880f74ff9">инструкции</a> по работе с <strong>Воронкой продаж</strong>
+      </div>
+
+
+      <div class="description_important">
+        Узнать больше об аналитике воронки продаж можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/sales-funnel-report">справочном центре</a>
+      </div>
+
+      Методы получения [статистики](https://seller.wildberries.ru/content-analytics/interactive-report/main):
+        1. [Карточек товаров за период](./analytics#tag/salesFunnel/operation/postV3SalesFunnelProducts)
+        2. [Карточек товаров по дням](./analytics#tag/salesFunnel/operation/postV3SalesFunnelProductsHistory)
+        3. [Групп карточек товаров по дням](./analytics#tag/salesFunnel/operation/postV3SalesFunnelGroupedHistory)
+
+      <div class="description_important">
+        Таймзоны представлены в формате IANA, актуальный список можно посмотреть <a href="https://nodatime.org/TimeZones">здесь</a>
+      </div>
   - name: Лента заказов
     x-displayName: Лента заказов
     description: ''
     x-tagKey: orderFeed
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методу используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+      <div class="description_important">
+        Узнать больше о <strong>Ленте заказов</strong> можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/order-feed-report">справочном центре</a>
+      </div>
+
+      [Метод](./analytics#tag/orderFeed/operation/postV1OrderFeed) получения отчёта [Лента заказов](https://seller.wildberries.ru/content-analytics/order-feed)
   - name: Поисковые запросы по вашим товарам
     x-displayName: Поисковые запросы по вашим товарам
     description: ''
     x-tagKey: searchQueriesForYourItems
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+
+      <div class="description_ref">
+        Узнать, как использовать методы в бизнес-кейсах, можно в <a href="/knowledge-base/articles/019d49a4-0f6a-70bb-a87b-c1237a1a0714">инструкции</a> по работе с <strong>Поисковыми запросами по вашим товарам</strong>
+      </div>
+
+
+      <div class="description_important">
+        Узнать больше об аналитике поисковых запросов можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/search-queries-report">справочном центре</a>
+      </div>
+
+      Методы получения [отчёта по поисковым запросам по вашим товарам](https://seller.wildberries.ru/search-analytics/my-search-queries), в частности:
+        1. [Основной страницы](./analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportReport)
+        2. Дополнительных данных к основной странице с [пагинацией по группам](./analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportTableGroups) или [пагинацией по товарам в группе](./analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportTableDetails)
+        3. [Поисковых запросов по товару](./analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportProductSearchTexts)
+        4. [Заказов и позиций по поисковым запросам товара](./analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportProductOrders)
+
+      <div class="description_important">
+        Вы можете использовать эти методы только с подпиской <a href='https://seller.wildberries.ru/monetization/jam'>Джем</a>
+      </div>
   - name: История остатков
     x-displayName: История остатков
     description: ''
     x-tagKey: stocksReport
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+
+      <div class="description_ref">
+        Узнать, как использовать методы в бизнес-кейсах, можно в <a href="/knowledge-base/articles/019ef14c-c72d-717a-9fc2-b0b2f361dc80">инструкции</a> по работе с <strong>Историей остатков</strong>
+      </div>
+
+
+      <div class="description_important">
+        Узнать больше об аналитике остатков можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/stock-history-report">справочном центре</a>
+      </div>
+
+      Это информация из детализированной таблицы товаров и виджета детализации по регионам.<br></br>
+      Остатки в ответах данных методов — на текущий день.
+
+
+      <div class="description_important">
+        Чтобы получать остатки по дням за период до 3 месяцев от текущей даты, используйте методы <a href='./analytics#tag/sellerAnalyticsCsv'>Аналитика продавца CSV</a> — тип отчёта <code>STOCK_HISTORY_DAILY_CSV</code>
+      </div>
+
+
+      Методы получения [отчёта по статистике остатков](https://seller.wildberries.ru/content-analytics/history-remains):
+        1. Текущих [остатков на складах WB](./analytics#tag/stocksReport/operation/postV1StocksReportWbWarehouses) по размерам
+        2. Данных по таблице товаров с агрегацией по [группам](./analytics#tag/stocksReport/operation/postV2StocksReportProductsGroups), [товарам](./analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts), [размерам](./analytics#tag/stocksReport/operation/postV2StocksReportProductsSizes)
+        3. Данных виджета **Статистика по регионам отгрузки** с детализацией по [складам](./analytics#tag/stocksReport/operation/postV2StocksReportOffices)
   - name: Оценка товара
     x-displayName: Оценка товара
     description: ''
     x-tagKey: itemRating
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методу используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+      <div class="description_important">
+        Узнать больше об аналитике оценок товаров можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/item-ratings">справочном центре</a>
+      </div>
+
+      [Метод](./analytics#tag/itemRating/operation/postV2ItemRating) получения отчёта [Оценка товара](https://seller.wildberries.ru/content-ratings)
   - name: Аналитика продавца CSV
     x-displayName: Аналитика продавца CSV
     description: ''
     x-tagKey: sellerAnalyticsCsv
+    x-description: |
+      <div class="description_auth">
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
+      </div>
+
+      s
+      <div class="description_ref">
+        Узнать, как использовать методы в бизнес-кейсах, можно в <a href="/knowledge-base/articles/019d49a3-f76b-7f22-82f3-54930b8f59e8">инструкции</a> по работе с <strong>Аналитикой продавца CSV</strong>
+      </div>
+
+
+      Чтобы получить отчёт:
+        1. Сгенерируйте его с помощью метода [создания отчёта](./analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloads).
+        2. Дождитесь, когда отчёт будет готов. Вы можете проверить статус готовности через [получение списка отчётов](./analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloads). Готовый отчёт хранится 48 часов.<br>
+        Если вы получили статус `FAILED`, [сгенерируйте отчёт повторно](./analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloadsRetry).
+        3. [Получите отчёт](./analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloadsFileDownloadId).
+
+      Можно получить отчёт максимум за год. Отчёты по остаткам — за 3 месяца.
+
+      Максимальное количество отчётов, генерируемых в сутки — 20.
+
+      <div class="description_important">
+        Вы можете использовать эти методы — за исключением отчётов по остаткам — только с подпиской <a href='https://seller.wildberries.ru/monetization/jam'>Джем</a>
+      </div>
 paths:
   /api/analytics/v3/sales-funnel/products:
     servers:
@@ -85,7 +204,7 @@ paths:
         Можно использовать пагинацию.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -166,12 +285,14 @@ paths:
         Выкупы, отмены и возвраты отображаются в отчёте за тот день, когда товар был заказан. Например, если заказ был сделан 1 января, а покупатель вернул товар 10 января, данные об этом возврате появятся в отчёте за 1 января.<br>
         Окончательные итоги продаж вы можете отслеживать с помощью [детализаций к отчётам реализации](/openapi/documents-and-accounting#tag/financialReports).
 
+
         <div class="description_important">
           Чтобы получать отчёты за период до года, используйте методы <a href="/openapi/analytics#tag/sellerAnalyticsCsv">Аналитика продавца CSV</a> — тип <code>DETAIL_HISTORY_REPORT</code>. Отчёты этого типа доступны только с подпиской <a href='https://seller.wildberries.ru/monetization/jam'>Джем</a>
         </div>
 
+
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -249,12 +370,14 @@ paths:
 
         Произведение количества предметов, брендов, ярлыков в запросе может быть не больше 16. Например, 4 бренда и 4 предмета или 2 предмета, 2 ярлыка и 4 бренда.
 
+
         <div class="description_important">
           Чтобы получать отчёты за период до года, используйте методы <a href="/openapi/analytics#tag/sellerAnalyticsCsv">Аналитика продавца CSV</a> — тип <code>GROUPED_HISTORY_REPORT</code>. Отчёты этого типа доступны только с подпиской <a href='https://seller.wildberries.ru/monetization/jam'>Джем</a>
         </div>
 
+
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -338,14 +461,16 @@ paths:
 
         Параметры `includeSubstitutedSKUs` и `includeSearchTexts` не могут одновременно иметь значение `false`.<br><br>
 
-        Если не удалось [получить отчёт](/openapi/analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloadsFileDownloadId), можно создать [повторное задание на генерацию](/openapi/analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloadsRetry). Также можно [получить список и проверить статусы](/openapi/analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloads) отчётов.
+        Если не удалось [получить отчёт](/openapi/analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloadsFileDownloadId), можно создать [повторное задание на генерацию](/openapi/analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloadsRetry). Также можно [получить список и проверить статусы](/openapi/analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloads) отчётов.<br><br>
+
+        Данные отчётов обновляются 1 раз в 2 часа.
 
         <div class="description_important">
           Отчёты по <a href="https://seller.wildberries.ru/content-analytics/history-remains">остаткам</a> — типы <code>STOCK_HISTORY_REPORT_CSV</code> и <code>STOCK_HISTORY_DAILY_CSV</code> — можно создать без подписки <a href="https://seller.wildberries.ru/monetization/jam">Джем</a>
         </div>
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -639,7 +764,7 @@ paths:
         Метод возвращает список отчётов с расширенной аналитикой продавца. Ответ содержит ID [созданных отчётов](/openapi/analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloads) и статусы генерации.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -732,7 +857,7 @@ paths:
         Метод создает повторное [задание на генерацию](/openapi/analytics#tag/sellerAnalyticsCsv/operation/postV2NmReportDownloads) отчёта с расширенной аналитикой продавца. Необходимо, если при генерации отчёта вы [получили статус](/openapi/analytics#tag/sellerAnalyticsCsv/operation/getV2NmReportDownloads) `FAILED`.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -824,7 +949,7 @@ paths:
         Можно получить отчёт, который сгенерирован за последние 48 часов.<br>Отчёт будет загружен внутри архива ZIP в формате CSV.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -850,7 +975,7 @@ paths:
               schema:
                 type: string
                 format: binary
-                description: "Описание полей в файле CSV:\n<br>\n<br>\n**Воронка продаж** — `DETAIL_HISTORY_REPORT` по артикулам WB и `GROUPED_HISTORY_REPORT` по предметам, брендам и ярлыкам\n\n| Имя | Тип | Формат | Описание |\n|-----------------| --- | --- | --- |\n| nmID (только для `DETAIL_HISTORY_REPORT`) | integer | int32 | Артикул WB |\n| dt | string | date | Дата |\n| openCardCount | integer | int32 | Переходы в карточку товара |\n| addToCartCount | integer | int32 | Положили в корзину, шт. |\n| ordersCount | integer | int32 | Заказали товаров, шт. |\n| ordersSumRub | integer | int32 | Заказали на сумму |\n| buyoutsCount | integer | int32 | Выкупили товаров, шт. |\n| buyoutsSumRub | integer | int32 | Выкупили на сумму |\n| cancelCount | integer | int32 | Отменили и вернули товаров, шт. |\n| cancelSumRub | integer | int32 | Отменили и вернули на сумму |\n| addToCartConversion | number | int32 | Конверсия в корзину, % (Какой процент посетителей, открывших карточку товара, добавили товар в корзину) |\n| cartToOrderConversion | integer | int32 | Конверсия в заказ, % (Какой процент посетителей, добавивших товар в корзину, сделали заказ) |\n| buyoutPercent | integer | int32 | Процент выкупа, % (Какой процент посетителей, заказавших товар, его выкупили. Без учёта товаров, которые еще доставляются покупателю) |\n| addToWishlist | integer | int32 | Добавили в **Отложенные**|\n| currency | string | string | Валюта отчёта |\n\n\n**Отчёт по параметрам поиска. По предметам, брендам и ярлыкам** — `SEARCH_QUERIES_PREMIUM_REPORT_GROUP`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| SubjectName |\tstring | string | Название предмета |\n| SubjectID | integer | int32 | ID предмета |\n| BrandName | string | string  | Бренд |\n| TagID | integer | int64 | ID ярлыка |\n| AveragePosition | integer | uint64 | Средняя позиция в поиске в текущий период |\n| OpenCard | integer | uint64 | Количество переходов в карточку товара из поиска в текущий период |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поиска в текущий период |\n| OpenToCart | integer | uint64 |\tКонверсия в корзину из поиска в текущий период |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| AveragePositionPast | integer | uint64 | Средняя позиция в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество переходов в карточку товара из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n\n\n**Отчёт по параметрам поиска. По артикулам WB** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| NmID | integer | int64 | Артикул WB |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| IsAdvertised | boolean | bool\t| Рекламируется ли товар |\n| IsRated | boolean | bool | Есть ли возможность оценить качество карточки товара |\n| Rating | float | float64 | Рейтинг карточки товара |\n| FeedbackRating | float | float64 | Рейтинг по отзывам |\n| MinPrice | integer | uint64 | Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба |\n| MaxPrice | integer | uint64 | Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| AveragePosition | integer | uint64 | Средняя позиция товара в поиске в текущий период |\n| OpenCard | integer | uint64 | Количество переходов в карточку товара из поиска в текущий период |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поиска в текущий период |\n| OpenToCart | integer | uint64 | Конверсия в корзину из поиска в текущий период |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| AveragePositionPast | integer | uint64 | Средняя позиция товара в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество переходов в карточку товара из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n| IsSubstitutedSKU | boolean | bool | Искали ли товар по подменному артикулу. Будет в ответе при наличии в запросе `includeSubstitutedSKUs` и/или `includeSearchTexts` |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по текстам поисковых запросов по вашим товарам** — `SEARCH_QUERIES_PREMIUM_REPORT_TEXT`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| Text | string\t| string | Текст поискового запроса |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| Rating | float | float64 | Рейтинг карточки товара. Если рейтинг отсутствует, то значение будет `no rating` |\n| FeedbackRating | float | float64 | Рейтинг по отзывам |\n| MinPrice | integer | uint64 | Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| MaxPrice | integer | uint64 | Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| Frequency | integer | uint64 | Количество обращений с поисковым запросом в текущий период |\n| MedianPosition | float | float64 | Медианная позиция товара в поиске в текущий период. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения |\n| AveragePosition | integer | uint64 | Средняя позиция товара в поиске в текущий период. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку |\n| OpenCard | integer | uint64 | Количество открытий карточки товара из поисковой выдачи в текущий период |\n| OpenCardPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поисковой выдачи в текущий период |\n| AddToCartPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| OpenToCart | integer | uint64 | Конверсия в корзину из поиска в текущий период, % |\n| OpenToCartPercentile\t| float\t| float64\t| Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| OrdersPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период, % |\n| CartToOrderPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| FrequencyPast | integer | uint64 | Количество обращений с поисковым запросом за предыдущий период (заполняется, если указан прошлый период) |\n| MedianPositionPast | float | float64 | Медианная позиция товара в поиске за предыдущий период (заполняется, если указан прошлый период) |\n| AveragePositionPast | integer | uint64 | Средняя позиция товара в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество открытий карточки товара из поисковой выдачи в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период), % |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по статистике остатков** — `STOCK_HISTORY_REPORT_CSV`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| SizeName | string\t| string | Название размера |\n| ChrtID | integer | uint64 | ID размера |\n| RegionName | string\t| string | Регион отгрузки. Для складов продавца значение в строках будет `Свой склад`, так как данные по складам продавца приходят в агрегированном виде — по всем сразу, без детализации по конкретным складам. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB` |\n| OfficeName | string\t| string | Название склада. Для складов продавца значение в строках будет `Свой склад`, так как данные по складам продавца приходят в агрегированном виде — по всем сразу, без детализации по конкретным складам. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB` |\n| Availability | string\t| enum | Доступность товара |\n| OrdersCount | integer\t| uint64 | Заказы, шт. |\n| OrdersSum | integer\t| uint64 | Заказы, сумма |\n| BuyoutCount | integer\t| uint64 | Выкупы, шт. |\n| BuyoutSum | integer\t| uint64 | Выкупы, сумма |\n| BuyoutPercent | integer\t| uint32 | Процент выкупа |\n| AvgOrders | number\t| float64 | Среднее количество заказов в день |\n| StockCount | integer\t| uint64 | Остатки на текущий день, шт. |\n| StockSum | integer\t| uint64 | Стоимость остатков на текущий день |\n| SaleRate | integer\t| int32 | Оборачиваемость текущих остатков в часах |\n| AvgStockTurnover | integer\t| int32 | Оборачиваемость средних остатков в часах |\n| ToClientCount | integer\t| uint64 | В пути к клиенту, шт. |\n| FromClientCount | integer\t| uint64 | В пути от клиента, шт. |\n| Price | integer\t| uint64 | Текущая цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| OfficeMissingTime | integer\t| int32 | Время отсутствия товара на складе в часах |\n| LostOrdersCount | number\t| float64 | Упущенные заказы, шт. |\n| LostOrdersSum | number\t| float64 | Упущенные заказы, сумма |\n| LostBuyoutsCount | number\t| float64 | Упущенные выкупы, шт. |\n| LostBuyoutsSum | number\t| float64 | Упущенные выкупы, сумма |\n| AvgOrdersByMonth_MM.YYYY | number\t| float64 | Среднее количество заказов по месяцам. Столбцы формируются динамически в зависимости от переданного текущего периода. Каждому месяцу текущего периода соответствует один столбец. В случае, если товар не существовал на момент конкретного месяца, то значение будет пропущено |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по истории остатков** — `STOCK_HISTORY_DAILY_CSV `\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| SizeName | string\t| string | Название размера |\n| ChrtID | integer | uint64 | ID размера |\n| OfficeName | string\t| string | Название склада. Для складов продавца значение в строках будет `Свой склад`, так как данные по складам продавца приходят в агрегированном виде — по всем сразу, без детализации по конкретным складам. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB` |\n| DD.MM.YYYY | integer| uint64 | Остаток по состоянию на 23:59 дня в заголовке. Столбцы формируются динамически в зависимости от переданного в запросе периода. Каждому дню периода соответствует один столбец. Если товара не было в конкретный день, значение будет пропущено |\n"
+                description: "Описание полей в файле CSV:\n<br>\n<br>\n**Воронка продаж** — `DETAIL_HISTORY_REPORT` по артикулам WB и `GROUPED_HISTORY_REPORT` по предметам, брендам и ярлыкам\n\n| Имя | Тип | Формат | Описание |\n|-----------------| --- | --- | --- |\n| nmID (только для `DETAIL_HISTORY_REPORT`) | integer | int32 | Артикул WB |\n| dt | string | date | Дата |\n| openCardCount | integer | int32 | Переходы в карточку товара |\n| addToCartCount | integer | int32 | Положили в корзину, шт. |\n| ordersCount | integer | int32 | Заказали товаров, шт. |\n| ordersSumRub | integer | int32 | Заказали на сумму |\n| buyoutsCount | integer | int32 | Выкупили товаров, шт. |\n| buyoutsSumRub | integer | int32 | Выкупили на сумму |\n| cancelCount | integer | int32 | Отменили и вернули товаров, шт. |\n| cancelSumRub | integer | int32 | Отменили и вернули на сумму |\n| addToCartConversion | number | int32 | Конверсия в корзину, % (Какой процент посетителей, открывших карточку товара, добавили товар в корзину) |\n| cartToOrderConversion | integer | int32 | Конверсия в заказ, % (Какой процент посетителей, добавивших товар в корзину, сделали заказ) |\n| buyoutPercent | integer | int32 | Процент выкупа, % (Какой процент посетителей, заказавших товар, его выкупили. Без учёта товаров, которые еще доставляются покупателю) |\n| addToWishlist | integer | int32 | Добавили в **Отложенные**|\n| currency | string | string | Валюта отчёта |\n\n\n**Отчёт по параметрам поиска. По предметам, брендам и ярлыкам** — `SEARCH_QUERIES_PREMIUM_REPORT_GROUP`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| SubjectName |\tstring | string | Название предмета |\n| SubjectID | integer | int32 | ID предмета |\n| BrandName | string | string  | Бренд |\n| TagID | integer | int64 | ID ярлыка |\n| AveragePosition | integer | uint64 | Средняя позиция в поиске в текущий период |\n| OpenCard | integer | uint64 | Количество переходов в карточку товара из поиска в текущий период |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поиска в текущий период |\n| OpenToCart | integer | uint64 |\tКонверсия в корзину из поиска в текущий период |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| AveragePositionPast | integer | uint64 | Средняя позиция в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество переходов в карточку товара из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n\n\n**Отчёт по параметрам поиска. По артикулам WB** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| NmID | integer | int64 | Артикул WB |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| IsAdvertised | boolean | bool\t| Рекламируется ли товар |\n| IsRated | boolean | bool | Есть ли возможность оценить качество карточки товара |\n| Rating | float | float64 | Рейтинг карточки товара |\n| FeedbackRating | float | float64 | Рейтинг по отзывам |\n| MinPrice | integer | uint64 | Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба |\n| MaxPrice | integer | uint64 | Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| AveragePosition | integer | uint64 | Средняя позиция товара в поиске в текущий период |\n| OpenCard | integer | uint64 | Количество переходов в карточку товара из поиска в текущий период |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поиска в текущий период |\n| OpenToCart | integer | uint64 | Конверсия в корзину из поиска в текущий период |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| AveragePositionPast | integer | uint64 | Средняя позиция товара в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество переходов в карточку товара из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n| IsSubstitutedSKU | boolean | bool | Искали ли товар по подменному артикулу. Будет в ответе при наличии в запросе `includeSubstitutedSKUs` и/или `includeSearchTexts` |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по текстам поисковых запросов по вашим товарам** — `SEARCH_QUERIES_PREMIUM_REPORT_TEXT`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| Text | string\t| string | Текст поискового запроса |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| Rating | float | float64 | Рейтинг карточки товара. Если рейтинг отсутствует, то значение будет `no rating` |\n| FeedbackRating | float | float64 | Рейтинг по отзывам |\n| MinPrice | integer | uint64 | Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| MaxPrice | integer | uint64 | Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| Frequency | integer | uint64 | Количество обращений с поисковым запросом в текущий период |\n| MedianPosition | float | float64 | Медианная позиция товара в поиске в текущий период. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения |\n| AveragePosition | integer | uint64 | Средняя позиция товара в поиске в текущий период. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку |\n| OpenCard | integer | uint64 | Количество открытий карточки товара из поисковой выдачи в текущий период |\n| OpenCardPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| AddToCart | integer | uint64 | Количество добавлений товара в корзину из поисковой выдачи в текущий период |\n| AddToCartPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| OpenToCart | integer | uint64 | Конверсия в корзину из поиска в текущий период, % |\n| OpenToCartPercentile\t| float\t| float64\t| Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| Orders | integer | uint64 | Заказали товар из поиска в текущий период |\n| OrdersPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| CartToOrder | integer | uint64 | Конверсия в заказ из поиска в текущий период, % |\n| CartToOrderPercentile | float | float64 | Поле будет отключено [12 октября](https://dev.wildberries.ru/release-notes?id=589) |\n| Visibility | integer | uint64 | Видимость товара в поиске в текущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции |\n| FrequencyPast | integer | uint64 | Количество обращений с поисковым запросом за предыдущий период (заполняется, если указан прошлый период) |\n| MedianPositionPast | float | float64 | Медианная позиция товара в поиске за предыдущий период (заполняется, если указан прошлый период) |\n| AveragePositionPast | integer | uint64 | Средняя позиция товара в поиске в предыдущий период (заполняется, если указан прошлый период) |\n| OpenCardPast | integer | uint64 | Количество открытий карточки товара из поисковой выдачи в предыдущий период (заполняется, если указан прошлый период) |\n| AddToCartPast | integer | uint64 | Количество добавлений товара в корзину в предыдущий период (заполняется, если указан прошлый период) |\n| OpenToCartPast | integer | uint64 | Конверсия в корзину из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| OrdersPast | integer | uint64 | Заказали товар из поиска в предыдущий период (заполняется, если указан прошлый период) |\n| CartToOrderPast | integer | uint64 | Конверсия в заказ из поиска в предыдущий период (заполняется, если указан прошлый период), % |\n| VisibilityPast | integer | uint64 | Видимость товара в поиске в предыдущий период. Процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции (заполняется, если указан прошлый период), % |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по статистике остатков** — `STOCK_HISTORY_REPORT_CSV`\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| SizeName | string\t| string | Название размера |\n| ChrtID | integer | uint64 | ID размера |\n| RegionName | string\t| string | [Страна отгрузки](/release-notes?id=605) |\n| OfficeName | string\t| string | [Название склада](/release-notes?id=605) |\n| Availability | string\t| enum | Доступность товара |\n| OrdersCount | integer\t| uint64 | Заказы, шт. |\n| OrdersSum | integer\t| uint64 | Заказы, сумма |\n| BuyoutCount | integer\t| uint64 | Выкупы, шт. |\n| BuyoutSum | integer\t| uint64 | Выкупы, сумма |\n| BuyoutPercent | integer\t| uint32 | Процент выкупа |\n| AvgOrders | number\t| float64 | Среднее количество заказов в день |\n| StockCount | integer\t| uint64 | Остатки на текущий день, шт. |\n| StockSum | integer\t| uint64 | Стоимость остатков на текущий день |\n| SaleRate | integer\t| int32 | Оборачиваемость текущих остатков в часах |\n| AvgStockTurnover | integer\t| int32 | Оборачиваемость средних остатков в часах |\n| ToClientCount | integer\t| uint64 | В пути к клиенту, шт. |\n| FromClientCount | integer\t| uint64 | В пути от клиента, шт. |\n| Price | integer\t| uint64 | Текущая цена продавца со скидкой продавца (без учёта скидки WB Клуба) |\n| OfficeMissingTime | integer\t| int32 | Время отсутствия товара на складе в часах |\n| LostOrdersCount | number\t| float64 | Упущенные заказы, шт. |\n| LostOrdersSum | number\t| float64 | Упущенные заказы, сумма |\n| LostBuyoutsCount | number\t| float64 | Упущенные выкупы, шт. |\n| LostBuyoutsSum | number\t| float64 | Упущенные выкупы, сумма |\n| AvgOrdersByMonth_MM.YYYY | number\t| float64 | Среднее количество заказов по месяцам. Столбцы формируются динамически в зависимости от переданного текущего периода. Каждому месяцу текущего периода соответствует один столбец. В случае, если товар не существовал на момент конкретного месяца, то значение будет пропущено |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по истории остатков** — `STOCK_HISTORY_DAILY_CSV `\n\n| Имя | Поле | Формат | Описание |\n|-----------------| --- | --- | --- |\n| VendorCode | string | string | Артикул продавца |\n| Name | string\t| string | Название товара |\n| NmID | integer | int64 | Артикул WB |\n| SubjectName | string\t| string | Название предмета |\n| BrandName | string | string  | Бренд |\n| SizeName | string\t| string | Название размера |\n| ChrtID | integer | uint64 | ID размера |\n| OfficeName | string\t| string | [Название склада](/release-notes?id=605) |\n| DD.MM.YYYY | integer| uint64 | Остаток по состоянию на 23:59 дня в заголовке. Столбцы формируются динамически в зависимости от переданного в запросе периода. Каждому дню периода соответствует один столбец. Если товара не было в конкретный день, значение будет пропущено |\n"
               examples:
                 SalesFunnelItemRes:
                   $ref: '#/components/examples/SalesFunnelItemRes'
@@ -945,10 +1070,10 @@ paths:
 
         Параметры `includeSubstitutedSKUs` и `includeSearchTexts` не могут одновременно иметь значение `false`.<br><br>
 
-        Данные отчёта обновляются 1 раз в час.
+        Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1021,10 +1146,10 @@ paths:
 
         Параметры `includeSubstitutedSKUs` и `includeSearchTexts` не могут одновременно иметь значение `false`.<br><br>
 
-        Данные отчёта обновляются 1 раз в час.
+        Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1101,10 +1226,10 @@ paths:
 
         Параметры `includeSubstitutedSKUs` и `includeSearchTexts` не могут одновременно иметь значение `false`.<br><br>
 
-        Данные отчёта обновляются 1 раз в час.
+        Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1178,10 +1303,10 @@ paths:
 
         Параметры `includeSubstitutedSKUs` и `includeSearchTexts` не могут одновременно иметь значение `false`.<br><br>
 
-        Данные отчёта обновляются 1 раз в час.
+        Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1253,14 +1378,14 @@ paths:
 
         Данные указаны в рамках периода для [запрошенного товара](/openapi/analytics#tag/searchQueriesForYourItems/operation/postV2SearchReportProductSearchTexts) и сгруппированы по дням. Максимальный период — 7 дней.<br><br>
 
-        Данные отчёта обновляются 1 раз в час.
+        Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_important">
           Можно получить отчёт максимум за последние 365 дней с момента выполнения запроса
         </div>
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1345,7 +1470,7 @@ paths:
         1 строка ответа — данные об 1 размере товара на 1 складе WB.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
@@ -1426,7 +1551,7 @@ paths:
         1 строка ответа — данные об 1 размере товара на 1 складе продавца.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
@@ -1460,6 +1585,8 @@ paths:
                 $ref: '#/components/schemas/ErrorObject400'
         '401':
           $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
         '403':
           description: Доступ запрещён
           content:
@@ -1495,7 +1622,7 @@ paths:
         Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1566,7 +1693,7 @@ paths:
         Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1639,12 +1766,12 @@ paths:
         3. Товар не имеет размера и `"includeOffice":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров.
         4. Товар не имеет размера и `"includeOffice":false`, тогда тело ответа будет пустым.<br></br>
         Товар не имеет размера, если у него единственный размер с `"techSize":"0"`. В ответах метода получения данных по [товарам](/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `"hasSizes":false`.<br></br>
-        Данные по складам продавца приходят в агрегированном виде — по всем сразу, без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` и `"officeName":""`.<br><br>
+        Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"officeName":""`.<br><br>
 
         Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1710,12 +1837,12 @@ paths:
       description: |
         Метод формирует набор данных об остатках по складам.
         <br><br>
-        Данные по складам продавца приходят в агрегированном виде — по всем сразу, без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` и `"offices":[]`.<br><br>
+        Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"offices":[]`.<br><br>
 
         Данные отчёта обновляются 1 раз в 2 часа.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1794,7 +1921,7 @@ paths:
         Данные отчёта обновляются 1 раз в час.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
@@ -1826,6 +1953,8 @@ paths:
                 $ref: '#/components/schemas/ErrorObject400'
         '401':
           $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
         '403':
           description: Доступ запрещён
           content:
@@ -1870,7 +1999,7 @@ paths:
         Можно использовать пагинацию.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один аккаунт продавца:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -1905,6 +2034,8 @@ paths:
                 $ref: '#/components/schemas/ErrorObject400'
         '401':
           $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
         '403':
           description: Доступ запрещён
           content:
@@ -2429,11 +2560,11 @@ components:
           type: array
           description: Массив товаров группы
           items:
-            $ref: '#/components/schemas/TableItemItem'
+            $ref: '#/components/schemas/TableItem'
       required:
         - metrics
         - items
-    TableItemItem:
+    TableItem:
       type: object
       allOf:
         - type: object
@@ -2793,7 +2924,7 @@ components:
             Список товаров в группе по фильтру
           type: array
           items:
-            $ref: '#/components/schemas/TableItemItem'
+            $ref: '#/components/schemas/TableItem'
         currency:
           $ref: '#/components/schemas/Currency'
       required:
@@ -3427,8 +3558,7 @@ components:
           format: uuid
         reportType:
           description: |
-            Тип отчёта `DETAIL_HISTORY_REPORT` — Воронка продаж. По артикулам WB.
-            <br> Данные отчёта обновляются 1 раз в 2 часа.
+            Тип отчёта `DETAIL_HISTORY_REPORT` — Воронка продаж. По артикулам WB
           type: string
         userReportName:
           type: string
@@ -3516,9 +3646,7 @@ components:
           format: uuid
         reportType:
           description: |
-            Тип отчёта `GROUPED_HISTORY_REPORT` — Воронка продаж. По предметам, брендам и ярлыкам.
-            <br>
-            Данные отчёта обновляются 1 раз в 2 часа.
+            Тип отчёта `GROUPED_HISTORY_REPORT` — Воронка продаж. По предметам, брендам и ярлыкам
           type: string
         userReportName:
           type: string
@@ -3829,7 +3957,7 @@ components:
           type: string
           format: uuid
         reportType:
-          description: Тип отчёта `STOCK_HISTORY_REPORT_CSV` — Отчёт по статистике остатков. <br> Данные отчёта обновляются 1 раз в 2 часа
+          description: Тип отчёта `STOCK_HISTORY_REPORT_CSV` — Отчёт по статистике остатков
           type: string
         userReportName:
           type: string
@@ -3850,7 +3978,7 @@ components:
           type: string
           format: uuid
         reportType:
-          description: Тип отчёта `STOCK_HISTORY_DAILY_CSV` — Отчёт по истории остатков. <br> Данные отчёта обновляются 1 раз в 2 часа
+          description: Тип отчёта `STOCK_HISTORY_DAILY_CSV` — Отчёт по истории остатков
           type: string
         userReportName:
           type: string
@@ -4293,7 +4421,7 @@ components:
           type: array
           description: Товары группы
           items:
-            $ref: '#/components/schemas/TableItemItemSt'
+            $ref: '#/components/schemas/TableItemSt'
       required:
         - subjectID
         - subjectName
@@ -4499,7 +4627,7 @@ components:
         - start
         - end
         - value
-    TableItemItemSt:
+    TableItemSt:
       type: object
       description: Данные по товару
       properties:
@@ -4662,7 +4790,7 @@ components:
           type: array
           description: Множество данных по товарам
           items:
-            $ref: '#/components/schemas/TableItemItemSt'
+            $ref: '#/components/schemas/TableItemSt'
         currency:
           $ref: '#/components/schemas/Currency'
       required:
@@ -4764,17 +4892,20 @@ components:
       properties:
         regionName:
           type: string
-          description: Регион отгрузки. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB`
-          example: Склад WB
+          description: |
+            [Страна отгрузки](/release-notes?id=605)
+          example: Россия
         officeID:
           type: integer
           format: int64
-          description: ID склада. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `-999999`
+          description: |
+            [ID склада](/release-notes?id=605)
           example: -999999
         officeName:
           type: string
-          description: Название склада. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `""`
-          example: ''
+          description: |
+            [Название склада](/release-notes?id=605)
+          example: Склад WB РФ
         metrics:
           description: Метрики склада
           allOf:
@@ -4845,6 +4976,7 @@ components:
     TableShippingOfficeResponse:
       type: object
       required:
+        - regions
         - currency
       properties:
         regions:
@@ -4860,28 +4992,31 @@ components:
       properties:
         regionName:
           type: string
-          description: Регион отгрузки. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB`
-          example: Склад WB
+          description: |
+            [Страна отгрузки](/release-notes?id=605)
+          example: Россия
         metrics:
           description: Метрики по региону
           allOf:
             - $ref: '#/components/schemas/TableShippingOfficeMetrics'
         offices:
           type: array
-          description: Данные по складам. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `[]`
-          example: []
+          description: |
+            [Данные по складам](/release-notes?id=605)
           items:
             type: object
             properties:
               officeID:
                 type: integer
                 format: int64
-                description: ID склада
-                example: 123456
+                description: |
+                  [ID склада](/release-notes?id=605)
+                example: -999999
               officeName:
                 type: string
-                description: Название склада
-                example: Коледино
+                description: |
+                  [Название склада](/release-notes?id=605)
+                example: Склад WB РФ
               metrics:
                 description: Метрики по складу
                 allOf:
@@ -5393,7 +5528,7 @@ components:
             - $ref: '#/components/schemas/TimeToReady'
         localizationPercent:
           type: integer
-          description: Локальные заказы в рамках одного региона. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `100`
+          description: Локальные заказы в рамках одного региона. [На данный момент](/release-notes?id=570) может быть только `100`
           example: 100
         wbClub:
           allOf:
@@ -5510,7 +5645,7 @@ components:
         localizationPercentDynamic:
           type: integer
           format: int
-          description: Динамика локальных заказов в рамках одного региона. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `0`
+          description: Динамика локальных заказов в рамках одного региона. [На данный момент](/release-notes?id=570) может быть только `0`
           example: 0
         wbClubDynamic:
           allOf:
@@ -5879,17 +6014,20 @@ components:
                 format: uint64
               warehouseId:
                 type: integer
-                description: ID склада. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `-999999`
+                description: |
+                  [ID склада](/release-notes?id=605)
                 example: -999999
                 format: int64
               warehouseName:
                 type: string
-                description: Название склада. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `Склад WB`
-                example: Склад WB
+                description: |
+                  [Название склада](/release-notes?id=605)
+                example: Склад WB РФ
               regionName:
                 type: string
-                description: Регион отгрузки. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) может быть только `Склад WB`
-                example: Склад WB
+                description: |
+                  [Страна отгрузки](/release-notes?id=605)
+                example: Россия
               quantity:
                 type: integer
                 description: Количество товара на складе, доступное клиентам для добавления в корзину
@@ -6630,7 +6768,7 @@ components:
         status:
           type: string
           description: |
-            Статус заказа:
+            [Статус заказа](https://seller.wildberries.ru/instructions/ru/ru/material/order-feed-report#a92fa9b0-86ab-4990-b905-33f6c38b385c):
               - `created` — оформлен
               - `buyout` — продан
               - `cancel` — отменён
@@ -6646,11 +6784,11 @@ components:
         cancelType:
           type: string
           description: |
-            Тип отмены (при `"status":"cancel"`):
+            [Тип отмены](https://seller.wildberries.ru/instructions/ru/ru/material/order-feed-report#a92fa9b0-86ab-4990-b905-33f6c38b385c) (при `"status":"cancel"`):
               - `app` — отказ до получения
               - `receipt` — отказ при получении
               - `expire` — истёк срок получения
-              - `other` — техническая отмена
+              - `other` — иное
           enum:
             - app
             - receipt
@@ -6659,11 +6797,11 @@ components:
           example: app
         warehouseName:
           type: string
-          description: Название склада. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `Склад WB`
+          description: Название склада. [На данный момент](/release-notes?id=570) для складов WB может быть только `Склад WB`
           example: Склад WB
         warehouseRegion:
           type: string
-          description: Федеральный округ склада. Если склад не в России, возвращается страна. [На данный момент](https://dev.wildberries.ru/release-notes?id=570) для складов WB может быть только `""`
+          description: Федеральный округ склада. Если склад не в России, возвращается страна. [На данный момент](/release-notes?id=570) для складов WB может быть только `""`
           example: ''
         isMp:
           type: boolean
@@ -6694,6 +6832,14 @@ components:
           example: false
     Response4XX:
       type: object
+      required:
+        - title
+        - detail
+        - requestId
+        - origin
+        - status
+        - statusText
+        - timestamp
       properties:
         title:
           type: string
@@ -6764,25 +6910,25 @@ components:
       description: ''
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,RegionName,OfficeName,Availability,OrdersCount,OrdersSum,BuyoutCount,BuyoutSum,BuyoutPercent,AvgOrders,StockCount,StockSum,SaleRate,AvgStockTurnover,ToClientCount,FromClientCount,Price,OfficeMissingTime,LostOrdersCount,LostOrdersSum,LostBuyoutsCount,LostBuyoutsSum,AvgOrdersByMonth_11.2013,AvgOrdersByMonth_12.2013,AvgOrdersByMonth_01.2014,AvgOrdersByMonth_02.2014,AvgOrdersByMonth_03.2014,AvgOrdersByMonth_04.2014,AvgOrdersByMonth_05.2014,AvgOrdersByMonth_06.2014,AvgOrdersByMonth_07.2014,Currency
-        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Склад WB,Склад WB,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
-        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Склад WB,Склад WB,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
+        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Россия,Склад WB СГТ РФ,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
+        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Россия,Склад WB РФ,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
         059509746730,Pure Quartz Speaker,6780550382946145952,Термокомплекты,Next Step Living,60-62,984574321,Свой склад,Свой склад,balanced,3214,3214000,789,789000,30,0.30,40,40000,1,11,555,666,66484,-3,0.03,0.08,0.71,0.48,,,47297.22,55308.71,6463.43,48664.95,0.00,0.00,74502.72,RUB
-        058266400986,Modular Stainless Monitor,3475827302459171321,Термокомплекты,TagniFi,65-67,926554321,Свой склад,Свой склад,nonActual,312,312000,123,123000,40,0.71,50,50000,13,-2,666,888,53254,-3,0.96,0.01,0.97,0.92,,67227.50,4608.98,90300.06,15890.52,0.00,0.00,41891.11,0.00,RUB
-        070198970053,Microwave Quick Eco-Friendly,4734922922328623947,Термокомплекты,Boston Consulting Group,46-48,983234321,Склад WB,Склад WB,nonLiquid,343,343000,456,456000,50,0.92,60,60000,17,-2,777,101010,43823,-1,0.84,0.14,0.26,0.75,30463.57,8073.43,26678.35,0.00,339.99,56237.24,2172.75,74665.30,14296.76,RUB
+        058266400986,Modular Stainless Monitor,3475827302459171321,Термокомплекты,TagniFi,65-67,926554321,Свой склад СГТ,Свой склад СГТ,nonActual,312,312000,123,123000,40,0.71,50,50000,13,-2,666,888,53254,-3,0.96,0.01,0.97,0.92,,67227.50,4608.98,90300.06,15890.52,0.00,0.00,41891.11,0.00,RUB
+        070198970053,Microwave Quick Eco-Friendly,4734922922328623947,Термокомплекты,Boston Consulting Group,46-48,983234321,Армения,СЦ Ереван,nonLiquid,343,343000,456,456000,50,0.92,60,60000,17,-2,777,101010,43823,-1,0.84,0.14,0.26,0.75,30463.57,8073.43,26678.35,0.00,339.99,56237.24,2172.75,74665.30,14296.76,RUB
     InventoryHistoryReportRes:
       description: ''
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,OfficeName,13.12.2025,14.12.2025,15.12.2025
-        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB,1,1,1
-        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Свой склад,1000,997,923
+        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB РФ,1,1,1
+        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Свой склад СГТ,1000,997,923
         wb59toaotq,Брюки,12862180,Болеро,,O,39533928,Свой склад,6,8,4
         451263124,Брюки 123,12862181,Брюки,DUB,A,39533929,Свой склад,11,10,11
         wb33q6504x,ПАЗЛ,13088345,Пазлы,CoolPuzzles,-,40030565,Свой склад,2,28,54
-        4854554654/0,Альбом,13480414,Альбомы для коллекционирования,Эконом,-,40873579,Свой склад,25,20,19
+        4854554654/0,Альбом,13480414,Альбомы для коллекционирования,Эконом,-,40873579,Свой склад СГТ,25,20,19
         14053651Черный,Дубленка 333334,14652473,Дубленки,SARTORI DODICI,48,43253666,Свой склад,30,30,30
-        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB,154,254,223
-        123401,Кроссовки,14917832,Кофе молотый,,-,43807552,Склад WB,0,0,0
-        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB,4,0,23
+        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB СГТ РФ,154,254,223
+        123401,Кроссовки,14917832,Кофе молотый,,-,43807552,СЦ Ереван,0,0,0
+        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB РФ,4,0,23
     AuthorizationErrorResponse:
       value:
         title: Authorization error

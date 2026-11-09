@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-10-06T13:13:07+00:00",
+ "generated_at": "2026-11-09T11:18:58+00:00",
  "files": [
   {
    "file": "01-general.yaml",
    "title": "Общее",
    "version": "general",
-   "endpoints": 10
+   "endpoints": 11
   },
   {
    "file": "02-items.yaml",
@@ -17,7 +17,7 @@
    "file": "03-orders-fbs.yaml",
    "title": "Заказы FBS",
    "version": "order",
-   "endpoints": 46
+   "endpoints": 48
   },
   {
    "file": "04-orders-dbw.yaml",
@@ -47,7 +47,7 @@
    "file": "08-promotion.yaml",
    "title": "Маркетинг и продвижение",
    "version": "promotion",
-   "endpoints": 42
+   "endpoints": 43
   },
   {
    "file": "09-communications.yaml",
@@ -71,7 +71,7 @@
    "file": "12-reports.yaml",
    "title": "Отчёты",
    "version": "reports",
-   "endpoints": 24
+   "endpoints": 23
   },
   {
    "file": "13-finances.yaml",
@@ -82,7 +82,7 @@
  ],
  "endpoints": [
   {
-   "fingerprint": "b1d95b7064819c86",
+   "fingerprint": "f13ff0a85d724a80",
    "method": "GET",
    "path": "/api/common/v1/rating",
    "hosts": [
@@ -103,7 +103,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "531ab72cf3e3bd66",
+   "fingerprint": "44497b0d346e959b",
    "method": "GET",
    "path": "/api/common/v1/subscriptions",
    "hosts": [
@@ -124,7 +124,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9bbbc3fa4cc33035",
+   "fingerprint": "685054f7a753b1d2",
    "method": "GET",
    "path": "/api/common/v1/tariff-constructor/options",
    "hosts": [
@@ -145,7 +145,29 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1a54ec67ab290bec",
+   "fingerprint": "a341b73cd9080fdf",
+   "method": "GET",
+   "path": "/api/communications/v1/notifications",
+   "hosts": [
+    "common-api.wildberries.ru"
+   ],
+   "file": "01-general.yaml",
+   "section": "Общее",
+   "tags": [
+    "API коммуникаций"
+   ],
+   "summary": "Получить уведомления портала продавцов",
+   "operationId": "getV1Notifications",
+   "category": "commonapi",
+   "tokens": [
+    "personal",
+    "service"
+   ],
+   "readonly": true,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "76e62dc19e0a60f7",
    "method": "GET",
    "path": "/api/communications/v2/news",
    "hosts": [
@@ -154,9 +176,9 @@
    "file": "01-general.yaml",
    "section": "Общее",
    "tags": [
-    "API новостей"
+    "API коммуникаций"
    ],
-   "summary": "Получение новостей портала продавцов",
+   "summary": "Получить новости портала продавцов",
    "operationId": "getV2News",
    "category": "commonapi",
    "tokens": [],
@@ -164,7 +186,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "93e4f4368f78e578",
+   "fingerprint": "e4ae74f13d820538",
    "method": "POST",
    "path": "/api/v1/invite",
    "hosts": [
@@ -185,7 +207,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5a36722ff9f6ec44",
+   "fingerprint": "df6e86029660517e",
    "method": "GET",
    "path": "/api/v1/seller-info",
    "hosts": [
@@ -204,7 +226,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ffe5e3d4dd6be5e3",
+   "fingerprint": "11f5c63a1076f8c3",
    "method": "DELETE",
    "path": "/api/v1/user",
    "hosts": [
@@ -225,7 +247,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "285e26b1c694054d",
+   "fingerprint": "f24d90c2627154a6",
    "method": "GET",
    "path": "/api/v1/users",
    "hosts": [
@@ -246,7 +268,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "34ee9e5ec5dfe816",
+   "fingerprint": "2dd2eca536072db0",
    "method": "PUT",
    "path": "/api/v1/users/access",
    "hosts": [
@@ -267,11 +289,28 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0dfc2af867f83428",
+   "fingerprint": "e24e2c051c7dd517",
    "method": "GET",
    "path": "/ping",
    "hosts": [
-    "common-api.wildberries.ru"
+    "common-api.wildberries.ru",
+    "content-api.wildberries.ru",
+    "content-api-sandbox.wildberries.ru",
+    "seller-analytics-api.wildberries.ru",
+    "discounts-prices-api.wildberries.ru",
+    "discounts-prices-api-sandbox.wildberries.ru",
+    "marketplace-api.wildberries.ru",
+    "marketplace-api-sandbox.wildberries.ru",
+    "statistics-api.wildberries.ru",
+    "advert-api.wildberries.ru",
+    "feedbacks-api.wildberries.ru",
+    "feedbacks-api-sandbox.wildberries.ru",
+    "buyer-chat-api.wildberries.ru",
+    "supplies-api.wildberries.ru",
+    "returns-api.wildberries.ru",
+    "documents-api.wildberries.ru",
+    "finance-api.wildberries.ru",
+    "user-management-api.wildberries.ru"
    ],
    "file": "01-general.yaml",
    "section": "Общее",
@@ -286,7 +325,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "224b6e4db2978d74",
+   "fingerprint": "c7bb7870d518b7b7",
    "method": "GET",
    "path": "/api/content/v1/brands",
    "hosts": [
@@ -305,7 +344,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "784fac03c3ac0c93",
+   "fingerprint": "740a889beaf8e83a",
    "method": "POST",
    "path": "/api/content/v1/recommendations/list",
    "hosts": [
@@ -327,7 +366,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7827892de13a9059",
+   "fingerprint": "91130119afad2e06",
    "method": "POST",
    "path": "/api/content/v1/recommendations/set",
    "hosts": [
@@ -349,7 +388,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1e69d6b502eb90c8",
+   "fingerprint": "7fdcba01da1106c5",
    "method": "GET",
    "path": "/api/content/v2/directory/okpd",
    "hosts": [
@@ -368,7 +407,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "128f55a11596b4d7",
+   "fingerprint": "bb44c46d7d32460b",
    "method": "GET",
    "path": "/api/content/v2/directory/okpd/all",
    "hosts": [
@@ -387,7 +426,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8c61c7eeb972f625",
+   "fingerprint": "3da0990de604bf02",
    "method": "GET",
    "path": "/api/content/v2/directory/tnved/all",
    "hosts": [
@@ -406,7 +445,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f9ccb3fb90cca7a0",
+   "fingerprint": "ecf78fa914d3f8d2",
    "method": "POST",
    "path": "/api/discounts-prices/v1/upload/task/b2b/wholesale",
    "hosts": [
@@ -428,7 +467,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e86162a7a0380c55",
+   "fingerprint": "9b8673ad4506de76",
    "method": "GET",
    "path": "/api/v2/buffer/goods/task",
    "hosts": [
@@ -448,7 +487,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "405b75c8fb8794a0",
+   "fingerprint": "943005441068db5d",
    "method": "GET",
    "path": "/api/v2/buffer/tasks",
    "hosts": [
@@ -468,7 +507,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4d200ace8fdf63b2",
+   "fingerprint": "7a7d6c6a7eb24ba9",
    "method": "GET",
    "path": "/api/v2/history/goods/task",
    "hosts": [
@@ -488,7 +527,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8d7013b03987765e",
+   "fingerprint": "13522ef6d67558c3",
    "method": "GET",
    "path": "/api/v2/history/tasks",
    "hosts": [
@@ -508,7 +547,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c262cc6d54a5675e",
+   "fingerprint": "d4d338957eef082d",
    "method": "GET",
    "path": "/api/v2/list/goods/filter",
    "hosts": [
@@ -528,7 +567,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "19771412239c2f16",
+   "fingerprint": "a8ca14b8046c6004",
    "method": "POST",
    "path": "/api/v2/list/goods/filter",
    "hosts": [
@@ -548,7 +587,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c2553327481a9a43",
+   "fingerprint": "073672f4ef0567bc",
    "method": "GET",
    "path": "/api/v2/list/goods/size/nm",
    "hosts": [
@@ -568,7 +607,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "37f18b29a6ca8ffd",
+   "fingerprint": "d7d2b49fa6bfefcb",
    "method": "GET",
    "path": "/api/v2/quarantine/goods",
    "hosts": [
@@ -588,7 +627,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "89df4b3bcbaf9a37",
+   "fingerprint": "b9c655f5f1930244",
    "method": "POST",
    "path": "/api/v2/upload/task",
    "hosts": [
@@ -608,7 +647,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f7d451fa1924b409",
+   "fingerprint": "6e28dd34c73a0674",
    "method": "POST",
    "path": "/api/v2/upload/task/club-discount",
    "hosts": [
@@ -628,7 +667,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ddbe1ae51929144c",
+   "fingerprint": "d9b7e27297202aa4",
    "method": "POST",
    "path": "/api/v2/upload/task/size",
    "hosts": [
@@ -648,7 +687,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6b5fb2f883cfef16",
+   "fingerprint": "890abd7819aa3353",
    "method": "GET",
    "path": "/api/v3/dbw/warehouses/{warehouseId}/contacts",
    "hosts": [
@@ -667,7 +706,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "806a9b6c82984f14",
+   "fingerprint": "d94f5785beb46764",
    "method": "PUT",
    "path": "/api/v3/dbw/warehouses/{warehouseId}/contacts",
    "hosts": [
@@ -686,7 +725,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d04cd1799e8b826b",
+   "fingerprint": "b50cb841410b4f45",
    "method": "GET",
    "path": "/api/v3/offices",
    "hosts": [
@@ -706,7 +745,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1231bdb0e72e64c7",
+   "fingerprint": "0e92a0b781628be9",
    "method": "DELETE",
    "path": "/api/v3/stocks/{warehouseId}",
    "hosts": [
@@ -726,7 +765,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9bf48bb6fcb727da",
+   "fingerprint": "91f6078269a90299",
    "method": "POST",
    "path": "/api/v3/stocks/{warehouseId}",
    "hosts": [
@@ -746,7 +785,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d804e8c4e9f060fa",
+   "fingerprint": "e41b4e97530178d3",
    "method": "PUT",
    "path": "/api/v3/stocks/{warehouseId}",
    "hosts": [
@@ -766,7 +805,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "391969eda2173141",
+   "fingerprint": "918516119426c599",
    "method": "GET",
    "path": "/api/v3/warehouses",
    "hosts": [
@@ -786,7 +825,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "406bee2db43cd5f4",
+   "fingerprint": "3fad6b018143158f",
    "method": "POST",
    "path": "/api/v3/warehouses",
    "hosts": [
@@ -806,7 +845,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "bb971c7c78d66c6f",
+   "fingerprint": "64c7dfe1723891cd",
    "method": "DELETE",
    "path": "/api/v3/warehouses/{warehouseId}",
    "hosts": [
@@ -826,7 +865,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9f1a728225a7a13f",
+   "fingerprint": "c6e69bcd6ed54f6a",
    "method": "PUT",
    "path": "/api/v3/warehouses/{warehouseId}",
    "hosts": [
@@ -846,7 +885,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c049c91a2f528f8c",
+   "fingerprint": "f55e9414386cf04a",
    "method": "POST",
    "path": "/content/v2/barcodes",
    "hosts": [
@@ -866,7 +905,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6d71cfe5bac45842",
+   "fingerprint": "6aeb72a0eb6a8e95",
    "method": "POST",
    "path": "/content/v2/cards/delete/trash",
    "hosts": [
@@ -886,7 +925,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c08050903a341226",
+   "fingerprint": "7210f68c165ff41d",
    "method": "POST",
    "path": "/content/v2/cards/error/list",
    "hosts": [
@@ -906,7 +945,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2f9626e7a50f449c",
+   "fingerprint": "6965bbaac4c76765",
    "method": "GET",
    "path": "/content/v2/cards/limits",
    "hosts": [
@@ -926,7 +965,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "55c11b704f8bcd59",
+   "fingerprint": "888ec952392718ca",
    "method": "POST",
    "path": "/content/v2/cards/moveNm",
    "hosts": [
@@ -946,7 +985,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b100fcd537109f63",
+   "fingerprint": "b8a5fbe4078b324e",
    "method": "POST",
    "path": "/content/v2/cards/recover",
    "hosts": [
@@ -966,7 +1005,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "238d664d239473a2",
+   "fingerprint": "1ccc24117044c11b",
    "method": "POST",
    "path": "/content/v2/cards/update",
    "hosts": [
@@ -986,7 +1025,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a7879bdf77a2fa59",
+   "fingerprint": "b38bd70fbf77958e",
    "method": "POST",
    "path": "/content/v2/cards/upload",
    "hosts": [
@@ -1006,7 +1045,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e9080feed7791d16",
+   "fingerprint": "e5ee666baaad1380",
    "method": "POST",
    "path": "/content/v2/cards/upload/add",
    "hosts": [
@@ -1026,7 +1065,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "af8297e08de29363",
+   "fingerprint": "12e9b8973a4090f2",
    "method": "GET",
    "path": "/content/v2/directory/colors",
    "hosts": [
@@ -1046,7 +1085,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0dae0760e5409e98",
+   "fingerprint": "f6d6f49f5653e06f",
    "method": "GET",
    "path": "/content/v2/directory/countries",
    "hosts": [
@@ -1066,7 +1105,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "cb6afaec9f40a21f",
+   "fingerprint": "ae0f6769a4422652",
    "method": "GET",
    "path": "/content/v2/directory/kinds",
    "hosts": [
@@ -1086,7 +1125,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "267346fff129115f",
+   "fingerprint": "3aca7eb3ddf7532c",
    "method": "GET",
    "path": "/content/v2/directory/seasons",
    "hosts": [
@@ -1106,7 +1145,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "214b86cbdf988d23",
+   "fingerprint": "c1bdc81fd36d074b",
    "method": "GET",
    "path": "/content/v2/directory/tnved",
    "hosts": [
@@ -1126,7 +1165,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f43eaf2fdcf305b1",
+   "fingerprint": "c6a36a6a31c69ebe",
    "method": "GET",
    "path": "/content/v2/directory/vat",
    "hosts": [
@@ -1146,7 +1185,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3c620d806b709b4a",
+   "fingerprint": "d832874d1a5c9540",
    "method": "POST",
    "path": "/content/v2/get/cards/list",
    "hosts": [
@@ -1166,7 +1205,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "93ca392db7096ffe",
+   "fingerprint": "0a0c833173b85c93",
    "method": "POST",
    "path": "/content/v2/get/cards/trash",
    "hosts": [
@@ -1186,7 +1225,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b914f8fd317e701d",
+   "fingerprint": "668259806a974b85",
    "method": "GET",
    "path": "/content/v2/object/all",
    "hosts": [
@@ -1206,7 +1245,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d2fbb55cdd905672",
+   "fingerprint": "4a30392568922045",
    "method": "GET",
    "path": "/content/v2/object/charcs/{subjectId}",
    "hosts": [
@@ -1226,7 +1265,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5d5d9a65bb66bf50",
+   "fingerprint": "b61ef510228cefc3",
    "method": "GET",
    "path": "/content/v2/object/parent/all",
    "hosts": [
@@ -1246,7 +1285,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "57cce9168f39c395",
+   "fingerprint": "0fccf62a55fb9105",
    "method": "POST",
    "path": "/content/v2/tag",
    "hosts": [
@@ -1266,7 +1305,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f2377ecf2699f549",
+   "fingerprint": "d66c2c64335f8366",
    "method": "POST",
    "path": "/content/v2/tag/nomenclature/link",
    "hosts": [
@@ -1286,7 +1325,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "622e209f1c017fef",
+   "fingerprint": "ba8c4238638238b0",
    "method": "DELETE",
    "path": "/content/v2/tag/{id}",
    "hosts": [
@@ -1306,7 +1345,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1b5d53a2654b1b77",
+   "fingerprint": "6cab68fbc4ae37c9",
    "method": "PATCH",
    "path": "/content/v2/tag/{id}",
    "hosts": [
@@ -1326,7 +1365,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d33d05f4c0865d0b",
+   "fingerprint": "6ef911074122fdff",
    "method": "GET",
    "path": "/content/v2/tags",
    "hosts": [
@@ -1346,7 +1385,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d2795cabdccb4404",
+   "fingerprint": "9694482c9b8c604b",
    "method": "POST",
    "path": "/content/v3/media/file",
    "hosts": [
@@ -1366,7 +1405,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "59f7f64ac5c1e132",
+   "fingerprint": "6d6a1121dc7b5db0",
    "method": "POST",
    "path": "/content/v3/media/save",
    "hosts": [
@@ -1386,7 +1425,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c2aa8ccbd7adfb7b",
+   "fingerprint": "7c948c22ce9ffc9d",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/dictionaries/countries/oksm",
    "hosts": [
@@ -1405,7 +1444,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8a6cacd1624ac5c7",
+   "fingerprint": "0b85e6c99d973fb6",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/orders/archive",
    "hosts": [
@@ -1424,7 +1463,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c54233205c927e82",
+   "fingerprint": "028ac06276968514",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns",
    "hosts": [
@@ -1447,7 +1486,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "86b3da043748ef4e",
+   "fingerprint": "52c88e4c99756bec",
    "method": "PATCH",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns",
    "hosts": [
@@ -1470,7 +1509,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3ef5b5081b234e86",
+   "fingerprint": "84971b3bfd9518a7",
    "method": "PATCH",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns/items",
    "hosts": [
@@ -1493,7 +1532,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "fe7c02535f5b1453",
+   "fingerprint": "d4ce0dffe90fed89",
    "method": "POST",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns/items",
    "hosts": [
@@ -1516,7 +1555,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b0afa810da9684c9",
+   "fingerprint": "8776890ecf4bec01",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/settings/autoreturns/subcategories/restricted",
    "hosts": [
@@ -1539,7 +1578,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "94b027842d567e5d",
+   "fingerprint": "faf9b628070e1243",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/shipping-points",
    "hosts": [
@@ -1555,10 +1594,10 @@
    "category": "marketplace",
    "tokens": [],
    "readonly": true,
-   "deprecated": false
+   "deprecated": true
   },
   {
-   "fingerprint": "b96a7ffb5276bd9a",
+   "fingerprint": "1affd0f9c62e3210",
    "method": "PATCH",
    "path": "/api/marketplace/v3/fbs/supplies/shipping-method",
    "hosts": [
@@ -1577,7 +1616,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "fb3054711f4a16c9",
+   "fingerprint": "edd308c9577e2704",
    "method": "POST",
    "path": "/api/marketplace/v3/fbs/supplies/spot/list",
    "hosts": [
@@ -1596,7 +1635,45 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2ba2356e61debcfd",
+   "fingerprint": "bb89e6f59364252e",
+   "method": "PATCH",
+   "path": "/api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer",
+   "hosts": [
+    "marketplace-api.wildberries.ru"
+   ],
+   "file": "03-orders-fbs.yaml",
+   "section": "Заказы FBS",
+   "tags": [
+    "Поставки FBS"
+   ],
+   "summary": "Перевести сборочные задания из доставки на сборку",
+   "operationId": "patchV3FbsSuppliesSupplyIdOrdersTransfer",
+   "category": "marketplace",
+   "tokens": [],
+   "readonly": false,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "7963a86b843b1187",
+   "method": "GET",
+   "path": "/api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points",
+   "hosts": [
+    "marketplace-api.wildberries.ru"
+   ],
+   "file": "03-orders-fbs.yaml",
+   "section": "Заказы FBS",
+   "tags": [
+    "Поставки FBS"
+   ],
+   "summary": "Получить список пунктов отгрузки поставки",
+   "operationId": "getV3FbsSuppliesSupplyIdShippingPoints",
+   "category": "marketplace",
+   "tokens": [],
+   "readonly": true,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "211c01c53a6e498d",
    "method": "PUT",
    "path": "/api/marketplace/v3/fbs/supplies/{supplyId}/spot",
    "hosts": [
@@ -1615,7 +1692,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "29f572570863178e",
+   "fingerprint": "845ab17fdf2db045",
    "method": "GET",
    "path": "/api/marketplace/v3/fbs/supplies/{supplyId}/stickers/spot",
    "hosts": [
@@ -1634,7 +1711,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b21055a7fab95bfb",
+   "fingerprint": "9ac2342740ee56cd",
    "method": "POST",
    "path": "/api/marketplace/v3/orders/meta",
    "hosts": [
@@ -1654,7 +1731,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "adcb0b4d720c07dd",
+   "fingerprint": "a42d25c5caa7e9c2",
    "method": "PUT",
    "path": "/api/marketplace/v3/orders/{orderId}/meta/customs-declaration",
    "hosts": [
@@ -1674,7 +1751,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "bc67bfed19d14f5c",
+   "fingerprint": "c82b254efec3aa01",
    "method": "GET",
    "path": "/api/marketplace/v3/supplies/{supplyId}/order-ids",
    "hosts": [
@@ -1694,7 +1771,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "987f99c5b965b903",
+   "fingerprint": "c23b6090d8eafcea",
    "method": "PATCH",
    "path": "/api/marketplace/v3/supplies/{supplyId}/orders",
    "hosts": [
@@ -1714,7 +1791,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2d38d058efeee78b",
+   "fingerprint": "49e8248abe4c95b1",
    "method": "GET",
    "path": "/api/v3/orders",
    "hosts": [
@@ -1734,7 +1811,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "32726dd72e1abc90",
+   "fingerprint": "32c5ea79fdf5b479",
    "method": "POST",
    "path": "/api/v3/orders/client",
    "hosts": [
@@ -1754,7 +1831,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "20b7a495081de4ca",
+   "fingerprint": "3f97a3d15bd13bb3",
    "method": "GET",
    "path": "/api/v3/orders/new",
    "hosts": [
@@ -1774,7 +1851,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "03485f42c0bf57c1",
+   "fingerprint": "6b018119159d94a4",
    "method": "POST",
    "path": "/api/v3/orders/status",
    "hosts": [
@@ -1794,7 +1871,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6aa62e11e38e8675",
+   "fingerprint": "5a7c6162cfa47216",
    "method": "POST",
    "path": "/api/v3/orders/status/history",
    "hosts": [
@@ -1814,7 +1891,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "47e3a671168bc19b",
+   "fingerprint": "081409769cd6c12d",
    "method": "POST",
    "path": "/api/v3/orders/stickers",
    "hosts": [
@@ -1834,7 +1911,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ff868dbe7ab59276",
+   "fingerprint": "2214742548a6c1ad",
    "method": "POST",
    "path": "/api/v3/orders/stickers/cross-border",
    "hosts": [
@@ -1853,7 +1930,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "64b9574abc6b9047",
+   "fingerprint": "9b1dcb7edf527c4e",
    "method": "PATCH",
    "path": "/api/v3/orders/{orderId}/cancel",
    "hosts": [
@@ -1873,7 +1950,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0c24ce3a02b13ce9",
+   "fingerprint": "ef7784899825c8f1",
    "method": "DELETE",
    "path": "/api/v3/orders/{orderId}/meta",
    "hosts": [
@@ -1893,7 +1970,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "83b307088bf9c428",
+   "fingerprint": "e4468af0d2e9025c",
    "method": "PUT",
    "path": "/api/v3/orders/{orderId}/meta/expiration",
    "hosts": [
@@ -1913,7 +1990,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d459bc05d0b06e70",
+   "fingerprint": "62c3ef8142d955e6",
    "method": "PUT",
    "path": "/api/v3/orders/{orderId}/meta/gtin",
    "hosts": [
@@ -1933,7 +2010,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "682ecf9b275d5c17",
+   "fingerprint": "d3ca19680697ada0",
    "method": "PUT",
    "path": "/api/v3/orders/{orderId}/meta/imei",
    "hosts": [
@@ -1953,7 +2030,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6cdf88d25ade20cc",
+   "fingerprint": "3f5c32e9311bf012",
    "method": "PUT",
    "path": "/api/v3/orders/{orderId}/meta/sgtin",
    "hosts": [
@@ -1973,7 +2050,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "490cb103e0d98fee",
+   "fingerprint": "058de46bccc80bd3",
    "method": "PUT",
    "path": "/api/v3/orders/{orderId}/meta/uin",
    "hosts": [
@@ -1993,7 +2070,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f54196a3d63fdd84",
+   "fingerprint": "2e0e9460cb7c2518",
    "method": "GET",
    "path": "/api/v3/passes",
    "hosts": [
@@ -2013,7 +2090,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8f1fabc6ac6fd114",
+   "fingerprint": "e2447f83a8508b76",
    "method": "POST",
    "path": "/api/v3/passes",
    "hosts": [
@@ -2033,7 +2110,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "630584386bcdb6a7",
+   "fingerprint": "18f3f82f35bf02e3",
    "method": "GET",
    "path": "/api/v3/passes/offices",
    "hosts": [
@@ -2053,7 +2130,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "84ed7ab20e2caa36",
+   "fingerprint": "50163dd826be1520",
    "method": "DELETE",
    "path": "/api/v3/passes/{passId}",
    "hosts": [
@@ -2073,7 +2150,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2dbec7c722e2daf6",
+   "fingerprint": "77408983e72caf6c",
    "method": "PUT",
    "path": "/api/v3/passes/{passId}",
    "hosts": [
@@ -2093,7 +2170,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "031d8785049cc46c",
+   "fingerprint": "9ac5eec94028f469",
    "method": "GET",
    "path": "/api/v3/supplies",
    "hosts": [
@@ -2113,7 +2190,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "da976782f7e9e547",
+   "fingerprint": "ebf2b24ee4086725",
    "method": "POST",
    "path": "/api/v3/supplies",
    "hosts": [
@@ -2133,7 +2210,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c2cec5b2b275e2de",
+   "fingerprint": "a07b11fbddbb6052",
    "method": "GET",
    "path": "/api/v3/supplies/orders/reshipment",
    "hosts": [
@@ -2153,7 +2230,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "cbda9c931b691d2d",
+   "fingerprint": "44561b4fbf0c77a3",
    "method": "DELETE",
    "path": "/api/v3/supplies/{supplyId}",
    "hosts": [
@@ -2173,7 +2250,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ff4a955bb11361cf",
+   "fingerprint": "26420eaa8fbb62ad",
    "method": "GET",
    "path": "/api/v3/supplies/{supplyId}",
    "hosts": [
@@ -2193,7 +2270,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c9169ae381ff99d9",
+   "fingerprint": "a702cf2ad6a557f1",
    "method": "GET",
    "path": "/api/v3/supplies/{supplyId}/barcode",
    "hosts": [
@@ -2213,7 +2290,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "58f6c868851a71a5",
+   "fingerprint": "721f7123a1583e22",
    "method": "PATCH",
    "path": "/api/v3/supplies/{supplyId}/deliver",
    "hosts": [
@@ -2233,7 +2310,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ae2d2e26652dafb2",
+   "fingerprint": "5bdac378aa2a68cc",
    "method": "DELETE",
    "path": "/api/v3/supplies/{supplyId}/trbx",
    "hosts": [
@@ -2253,7 +2330,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0a6f0ac2a261bb6d",
+   "fingerprint": "9b2a5d61972b767d",
    "method": "GET",
    "path": "/api/v3/supplies/{supplyId}/trbx",
    "hosts": [
@@ -2273,7 +2350,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "83be26186c49c79a",
+   "fingerprint": "240c134c71f8be4f",
    "method": "POST",
    "path": "/api/v3/supplies/{supplyId}/trbx",
    "hosts": [
@@ -2293,7 +2370,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b8dd5bcbb248cfea",
+   "fingerprint": "2340dc85910d52cf",
    "method": "POST",
    "path": "/api/v3/supplies/{supplyId}/trbx/stickers",
    "hosts": [
@@ -2313,7 +2390,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f75806988973bb7c",
+   "fingerprint": "75c45f2701eaf078",
    "method": "POST",
    "path": "/api/marketplace/v3/dbw/orders/client",
    "hosts": [
@@ -2332,7 +2409,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "dde7bab4356598ea",
+   "fingerprint": "6e4b2ac0feb2e6e3",
    "method": "POST",
    "path": "/api/marketplace/v3/dbw/orders/meta/delete",
    "hosts": [
@@ -2351,7 +2428,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "de213bb5689ae447",
+   "fingerprint": "fbf1be0747da0eae",
    "method": "POST",
    "path": "/api/marketplace/v3/dbw/orders/meta/details",
    "hosts": [
@@ -2370,7 +2447,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "440327328f220392",
+   "fingerprint": "0323d3fdfc385ccd",
    "method": "POST",
    "path": "/api/marketplace/v3/dbw/orders/meta/sgtin",
    "hosts": [
@@ -2389,7 +2466,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "cf87b0db453ce3a9",
+   "fingerprint": "49ee1ae651e88d22",
    "method": "POST",
    "path": "/api/marketplace/v3/dbw/orders/status/deliver",
    "hosts": [
@@ -2408,7 +2485,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "eec299d8b4ff535f",
+   "fingerprint": "553277bbc45817a0",
    "method": "GET",
    "path": "/api/v3/dbw/orders",
    "hosts": [
@@ -2427,7 +2504,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "60d68a45844ca1bc",
+   "fingerprint": "2c64d1a044d97bae",
    "method": "POST",
    "path": "/api/v3/dbw/orders/courier",
    "hosts": [
@@ -2446,7 +2523,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ccc04eb8a8b3172a",
+   "fingerprint": "9b4292e5b5bb3984",
    "method": "POST",
    "path": "/api/v3/dbw/orders/delivery-date",
    "hosts": [
@@ -2465,7 +2542,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6a8337e825350c7b",
+   "fingerprint": "eed3ef2b12a929f0",
    "method": "GET",
    "path": "/api/v3/dbw/orders/new",
    "hosts": [
@@ -2484,7 +2561,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2e5e1624a691248d",
+   "fingerprint": "67d3e8fc6984fc7a",
    "method": "POST",
    "path": "/api/v3/dbw/orders/status",
    "hosts": [
@@ -2503,7 +2580,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5a231eeb4041dd73",
+   "fingerprint": "2128e2c631eb3645",
    "method": "POST",
    "path": "/api/v3/dbw/orders/stickers",
    "hosts": [
@@ -2522,7 +2599,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4c7d43c6a953f4ce",
+   "fingerprint": "e735fa525fc3401b",
    "method": "PATCH",
    "path": "/api/v3/dbw/orders/{orderId}/cancel",
    "hosts": [
@@ -2541,7 +2618,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "96871f9c7ed81d05",
+   "fingerprint": "ce23daa5bfcafe61",
    "method": "PATCH",
    "path": "/api/v3/dbw/orders/{orderId}/confirm",
    "hosts": [
@@ -2560,7 +2637,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0e6d37be92c04225",
+   "fingerprint": "bb7282a6cde09220",
    "method": "PUT",
    "path": "/api/v3/dbw/orders/{orderId}/meta/gtin",
    "hosts": [
@@ -2579,7 +2656,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "17f7781062d6e894",
+   "fingerprint": "6c6ddbcba2aa036e",
    "method": "PUT",
    "path": "/api/v3/dbw/orders/{orderId}/meta/imei",
    "hosts": [
@@ -2598,7 +2675,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "40739d9686e62f30",
+   "fingerprint": "a7cf709e237af88e",
    "method": "PUT",
    "path": "/api/v3/dbw/orders/{orderId}/meta/uin",
    "hosts": [
@@ -2617,7 +2694,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "36bfdc028e0e332c",
+   "fingerprint": "37de87aac86bf8ec",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/b2b/info",
    "hosts": [
@@ -2636,7 +2713,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "72be1444e4cf0d25",
+   "fingerprint": "f98afad076d82933",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/final-price",
    "hosts": [
@@ -2655,7 +2732,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "04c73a129254705c",
+   "fingerprint": "a483e58dcda746c0",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/customs-declaration",
    "hosts": [
@@ -2675,7 +2752,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c78af0630e61d3d6",
+   "fingerprint": "1dd70e3969776fce",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/delete",
    "hosts": [
@@ -2695,7 +2772,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "de26b325cece6232",
+   "fingerprint": "9b17d48ea832e58c",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/details",
    "hosts": [
@@ -2714,7 +2791,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4a9aeabe8a47989b",
+   "fingerprint": "0bbd64df3f3b1f52",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/gtin",
    "hosts": [
@@ -2734,7 +2811,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5fccb06b671e27a0",
+   "fingerprint": "dd4b0932a47e1011",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/imei",
    "hosts": [
@@ -2754,7 +2831,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9d03cd8799b4e0c6",
+   "fingerprint": "4d72716ea90a701b",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/sgtin",
    "hosts": [
@@ -2774,7 +2851,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "93886ef3e2dec71b",
+   "fingerprint": "42b388f80de39314",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/meta/uin",
    "hosts": [
@@ -2794,7 +2871,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "25dcc83822142e78",
+   "fingerprint": "6c9e39df09966e50",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/cancel",
    "hosts": [
@@ -2814,7 +2891,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1c6c29e2ee0833da",
+   "fingerprint": "b5e5aa911e04a9d1",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/confirm",
    "hosts": [
@@ -2834,7 +2911,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d4f824fb0f504e69",
+   "fingerprint": "3b8f2164493c4aff",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/deliver",
    "hosts": [
@@ -2854,7 +2931,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "70c32ba8632db064",
+   "fingerprint": "c001b2df972b3c7b",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/info",
    "hosts": [
@@ -2874,7 +2951,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0c1982d893bab151",
+   "fingerprint": "56ea910c76a4bf16",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/receive",
    "hosts": [
@@ -2894,7 +2971,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9636afcbe601713b",
+   "fingerprint": "44eecbda7000a959",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/status/reject",
    "hosts": [
@@ -2914,7 +2991,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9e8d2fd119eea2c9",
+   "fingerprint": "28f052cd27636bb3",
    "method": "POST",
    "path": "/api/marketplace/v3/dbs/orders/stickers",
    "hosts": [
@@ -2937,7 +3014,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "43e25cbf390830ba",
+   "fingerprint": "c4c08b4dfc1ead38",
    "method": "POST",
    "path": "/api/v3/dbs/groups/info",
    "hosts": [
@@ -2957,7 +3034,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "62ec6d65d1969190",
+   "fingerprint": "bdbf528705de12d1",
    "method": "GET",
    "path": "/api/v3/dbs/orders",
    "hosts": [
@@ -2977,7 +3054,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2f8f016000e453e9",
+   "fingerprint": "a3632964308fd614",
    "method": "POST",
    "path": "/api/v3/dbs/orders/client",
    "hosts": [
@@ -2997,7 +3074,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0fe6a1a62ebc2c79",
+   "fingerprint": "9665ccbe3dec5fcc",
    "method": "POST",
    "path": "/api/v3/dbs/orders/delivery-date",
    "hosts": [
@@ -3017,7 +3094,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a90751779f3bef29",
+   "fingerprint": "a694d085af004de1",
    "method": "GET",
    "path": "/api/v3/dbs/orders/new",
    "hosts": [
@@ -3037,7 +3114,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b6ed20e5d5bb6f85",
+   "fingerprint": "5fea0e7b9f8c33ca",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/final-price",
    "hosts": [
@@ -3056,7 +3133,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3188cd12af1aa1c8",
+   "fingerprint": "dca9868d9b5f5714",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/customs-declaration",
    "hosts": [
@@ -3075,7 +3152,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5ebe51d20a1231c3",
+   "fingerprint": "f679ff81831935ec",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/delete",
    "hosts": [
@@ -3095,7 +3172,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6b6926729b2d3d6d",
+   "fingerprint": "0ac2dcb8d530eb09",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/details",
    "hosts": [
@@ -3114,7 +3191,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "930eecfd29d94e55",
+   "fingerprint": "92033e60e456e872",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/gtin",
    "hosts": [
@@ -3134,7 +3211,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "bc1f7fb2c51c2f20",
+   "fingerprint": "8e7edf380e637b90",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/imei",
    "hosts": [
@@ -3154,7 +3231,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "957261699054d4ce",
+   "fingerprint": "f55cdf6d494aa71c",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/sgtin",
    "hosts": [
@@ -3174,7 +3251,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "fbeb9eda404a4ef4",
+   "fingerprint": "d481f822cdbd367b",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/meta/uin",
    "hosts": [
@@ -3194,7 +3271,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6c3a629c8868d2b9",
+   "fingerprint": "d4472be8e4490a20",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/cancel",
    "hosts": [
@@ -3214,7 +3291,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3ee9da20628be1a1",
+   "fingerprint": "069b5cf8ed10f811",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/confirm",
    "hosts": [
@@ -3234,7 +3311,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "41e98b1eab5ac128",
+   "fingerprint": "b0253b3c66ee51ee",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/info",
    "hosts": [
@@ -3254,7 +3331,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "dc1f400c775e40a3",
+   "fingerprint": "2b3b248debb085d9",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/prepare",
    "hosts": [
@@ -3274,7 +3351,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1aff338a6acd5eff",
+   "fingerprint": "1cc79c0a2ccfc8b7",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/receive",
    "hosts": [
@@ -3294,7 +3371,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d710a6fdd3c05364",
+   "fingerprint": "2659cd0c509b5806",
    "method": "POST",
    "path": "/api/marketplace/v3/click-collect/orders/status/reject",
    "hosts": [
@@ -3314,7 +3391,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d65523c08a5a4eab",
+   "fingerprint": "cf5810cf103185cd",
    "method": "GET",
    "path": "/api/v3/click-collect/orders",
    "hosts": [
@@ -3334,7 +3411,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "12eb87c65b316f4d",
+   "fingerprint": "150bf935bfa6a235",
    "method": "POST",
    "path": "/api/v3/click-collect/orders/client",
    "hosts": [
@@ -3354,7 +3431,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "01ee6a49b82bac56",
+   "fingerprint": "6f3e9ea9c21af6e8",
    "method": "POST",
    "path": "/api/v3/click-collect/orders/client/identity",
    "hosts": [
@@ -3374,7 +3451,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "81bcd9ab5d6862ab",
+   "fingerprint": "92c89ca08e340a11",
    "method": "GET",
    "path": "/api/v3/click-collect/orders/new",
    "hosts": [
@@ -3394,7 +3471,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "aeb107382a14d780",
+   "fingerprint": "8e39996055c833c4",
    "method": "GET",
    "path": "/api/supplies/v1/discrepancies/{supplyId}",
    "hosts": [
@@ -3416,7 +3493,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ea7af0c60147a931",
+   "fingerprint": "25bd6738dc693f2e",
    "method": "GET",
    "path": "/api/supplies/v1/drafts",
    "hosts": [
@@ -3438,7 +3515,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8c3d31d369b73794",
+   "fingerprint": "374f4cd21acdae22",
    "method": "POST",
    "path": "/api/supplies/v1/drafts",
    "hosts": [
@@ -3460,7 +3537,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3cbf7e1266ec09da",
+   "fingerprint": "d7961dce058fc7f6",
    "method": "DELETE",
    "path": "/api/supplies/v1/drafts/{draftId}",
    "hosts": [
@@ -3482,7 +3559,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "97c9f4ece1f0999f",
+   "fingerprint": "90310a68370747fe",
    "method": "DELETE",
    "path": "/api/supplies/v1/drafts/{draftId}/items",
    "hosts": [
@@ -3504,7 +3581,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "81b81753964cc549",
+   "fingerprint": "79c4a9bf4b99132d",
    "method": "GET",
    "path": "/api/supplies/v1/drafts/{draftId}/items",
    "hosts": [
@@ -3526,7 +3603,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ffce1e4964139043",
+   "fingerprint": "31a3797bc367c519",
    "method": "POST",
    "path": "/api/supplies/v1/drafts/{draftId}/items",
    "hosts": [
@@ -3548,12 +3625,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7ba8f646e08db88d",
+   "fingerprint": "0a20e99277e3d940",
    "method": "POST",
    "path": "/api/v1/acceptance/options",
    "hosts": [
-    "supplies-api.wildberries.ru",
-    "supplies-api-sandbox.wildberries.ru"
+    "supplies-api.wildberries.ru"
    ],
    "file": "07-orders-fbw.yaml",
    "section": "Поставки FBW",
@@ -3568,7 +3644,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7c43afef74c477d0",
+   "fingerprint": "6158016bdc1edfb9",
    "method": "POST",
    "path": "/api/v1/supplies",
    "hosts": [
@@ -3587,7 +3663,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7d65c20ab884b747",
+   "fingerprint": "15f100d323f49aac",
    "method": "GET",
    "path": "/api/v1/supplies/{ID}",
    "hosts": [
@@ -3606,7 +3682,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "16d36f8aac24b6ec",
+   "fingerprint": "5cf86d9be7cf402d",
    "method": "GET",
    "path": "/api/v1/supplies/{ID}/goods",
    "hosts": [
@@ -3625,7 +3701,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "348dc66b53d8d226",
+   "fingerprint": "4ef4f49d32bec2fa",
    "method": "GET",
    "path": "/api/v1/supplies/{ID}/package",
    "hosts": [
@@ -3644,7 +3720,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9b35a54640174a61",
+   "fingerprint": "918097b61e3c6e26",
    "method": "GET",
    "path": "/api/v1/transit-tariffs",
    "hosts": [
@@ -3663,12 +3739,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e822bda086e0f87c",
+   "fingerprint": "1a3267cec892858d",
    "method": "GET",
    "path": "/api/v1/warehouses",
    "hosts": [
-    "supplies-api.wildberries.ru",
-    "supplies-api-sandbox.wildberries.ru"
+    "supplies-api.wildberries.ru"
    ],
    "file": "07-orders-fbw.yaml",
    "section": "Поставки FBW",
@@ -3683,7 +3758,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b836c81e928f8797",
+   "fingerprint": "5649fea94d77804f",
    "method": "PATCH",
    "path": "/adv/v0/auction/nms",
    "hosts": [
@@ -3702,7 +3777,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7ef0c3983fd7d5c6",
+   "fingerprint": "bc207a3aee997b85",
    "method": "PUT",
    "path": "/adv/v0/auction/placements",
    "hosts": [
@@ -3721,12 +3796,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f7fb1f41c9317f58",
+   "fingerprint": "09edcc15827a6977",
    "method": "GET",
    "path": "/adv/v0/delete",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -3741,7 +3815,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1b59eb4bc78b6c2f",
+   "fingerprint": "554a0d4f3db3e1a8",
    "method": "DELETE",
    "path": "/adv/v0/normquery/bids",
    "hosts": [
@@ -3760,7 +3834,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b061be4dca113f48",
+   "fingerprint": "f00f89a5e1331aeb",
    "method": "POST",
    "path": "/adv/v0/normquery/bids",
    "hosts": [
@@ -3779,7 +3853,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d26154e857016c96",
+   "fingerprint": "cdb5ed7842849b09",
    "method": "POST",
    "path": "/adv/v0/normquery/get-bids",
    "hosts": [
@@ -3798,7 +3872,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6e8cff965fccdfe9",
+   "fingerprint": "880d10f4b9d4fd7b",
    "method": "POST",
    "path": "/adv/v0/normquery/get-minus",
    "hosts": [
@@ -3817,7 +3891,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1a11f8f9e9353dbd",
+   "fingerprint": "a2d741cf97a3c582",
    "method": "POST",
    "path": "/adv/v0/normquery/list",
    "hosts": [
@@ -3836,7 +3910,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c8913e60f4496968",
+   "fingerprint": "2495e86135a2eaa2",
    "method": "POST",
    "path": "/adv/v0/normquery/set-minus",
    "hosts": [
@@ -3855,7 +3929,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9a5aa3dff275cfe0",
+   "fingerprint": "f2256158c750dc85",
    "method": "POST",
    "path": "/adv/v0/normquery/stats",
    "hosts": [
@@ -3874,12 +3948,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8e15ae2ab8fa19ec",
+   "fingerprint": "5ca84e8c69da9569",
    "method": "GET",
    "path": "/adv/v0/pause",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -3894,12 +3967,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ddbb8c7b9f451328",
+   "fingerprint": "73bd25f4383dcaea",
    "method": "POST",
    "path": "/adv/v0/rename",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -3914,12 +3986,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "dd31e823466f6da5",
+   "fingerprint": "112ff72d0ad7793c",
    "method": "GET",
    "path": "/adv/v0/start",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -3934,12 +4005,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6ed958370f437cb2",
+   "fingerprint": "03f79545d67ab685",
    "method": "GET",
    "path": "/adv/v0/stop",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -3954,7 +4024,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "31d13f5a3f27c858",
+   "fingerprint": "9ab7a39176081d32",
    "method": "GET",
    "path": "/adv/v1/advert",
    "hosts": [
@@ -3973,7 +4043,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e166e6733f67dc47",
+   "fingerprint": "7ab60af093b73422",
    "method": "GET",
    "path": "/adv/v1/adverts",
    "hosts": [
@@ -3992,12 +4062,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8f234338453743b0",
+   "fingerprint": "83bbe0c9f734eda6",
    "method": "GET",
    "path": "/adv/v1/balance",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4012,12 +4081,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "15c6e038a9c0ab4b",
+   "fingerprint": "48f7986c2dd85c94",
    "method": "GET",
    "path": "/adv/v1/budget",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4032,12 +4100,11 @@
    "deprecated": true
   },
   {
-   "fingerprint": "5949fc9c2515c0c0",
+   "fingerprint": "75aa2882b74bd228",
    "method": "POST",
    "path": "/adv/v1/budget/deposit",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4052,7 +4119,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "1733306a4a516b95",
+   "fingerprint": "9f6d1bd8206f2159",
    "method": "GET",
    "path": "/adv/v1/count",
    "hosts": [
@@ -4071,7 +4138,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2aff2e80d532d56f",
+   "fingerprint": "abb1dd7312556596",
    "method": "POST",
    "path": "/adv/v1/normquery/stats",
    "hosts": [
@@ -4090,12 +4157,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "11e80a23c78cee5d",
+   "fingerprint": "5af485d4d665cd6a",
    "method": "GET",
    "path": "/adv/v1/payments",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4110,12 +4176,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a4a8d84aa1a8759f",
+   "fingerprint": "db142cf98842704d",
    "method": "GET",
    "path": "/adv/v1/promotion/count",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4130,7 +4195,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d1ea2265ee5b2c96",
+   "fingerprint": "65b38edbba5f6f0e",
    "method": "POST",
    "path": "/adv/v1/stats",
    "hosts": [
@@ -4149,12 +4214,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "262e90e4cc6af24a",
+   "fingerprint": "2f0c1d78b98df39e",
    "method": "GET",
    "path": "/adv/v1/supplier/subjects",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4169,12 +4233,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ac5fead90c2d15a6",
+   "fingerprint": "5ea90f89509c2427",
    "method": "GET",
    "path": "/adv/v1/upd",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4189,12 +4252,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9c79e3456ec699f7",
+   "fingerprint": "ecbec80eeab4e03d",
    "method": "POST",
    "path": "/adv/v2/seacat/save-ad",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4209,12 +4271,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "43ecbd0625a8c728",
+   "fingerprint": "9da2d565d44b5d97",
    "method": "POST",
    "path": "/adv/v2/supplier/nms",
    "hosts": [
-    "advert-api.wildberries.ru",
-    "advert-api-sandbox.wildberries.ru"
+    "advert-api.wildberries.ru"
    ],
    "file": "08-promotion.yaml",
    "section": "Маркетинг и продвижение",
@@ -4229,7 +4290,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "90fbfa9357344d11",
+   "fingerprint": "03f01e758b201ca4",
    "method": "GET",
    "path": "/adv/v3/fullstats",
    "hosts": [
@@ -4248,7 +4309,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e0d3d58f2bdd0bbb",
+   "fingerprint": "8fb34888f27e0647",
    "method": "GET",
    "path": "/api/advert/v0/bids/recommendations",
    "hosts": [
@@ -4267,7 +4328,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7a5198d2686cec08",
+   "fingerprint": "b34cc661e7a99376",
    "method": "GET",
    "path": "/api/advert/v0/daily-limits",
    "hosts": [
@@ -4289,7 +4350,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "c6bac8518c86dbfd",
+   "fingerprint": "3906d1d57a67f514",
    "method": "PUT",
    "path": "/api/advert/v0/daily-limits",
    "hosts": [
@@ -4311,7 +4372,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "22312a8bfa2e6bc7",
+   "fingerprint": "d356a5839981ba09",
    "method": "PATCH",
    "path": "/api/advert/v1/bids",
    "hosts": [
@@ -4330,7 +4391,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "26b01b2950c04196",
+   "fingerprint": "c8625cb691101905",
    "method": "POST",
    "path": "/api/advert/v1/bids/min",
    "hosts": [
@@ -4349,7 +4410,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "53225dc5e4d1ebea",
+   "fingerprint": "fefcdcea0c47db16",
    "method": "GET",
    "path": "/api/advert/v1/config",
    "hosts": [
@@ -4371,7 +4432,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a4f7a033558e8c52",
+   "fingerprint": "d8f527cbe24c3205",
    "method": "POST",
    "path": "/api/advert/v1/normquery/bids",
    "hosts": [
@@ -4382,7 +4443,7 @@
    "tags": [
     "Поисковые кластеры"
    ],
-   "summary": "Установить ставки для поисковых кластеров в валюте аккаунта продавца",
+   "summary": "Установить ставки для поисковых кластеров в валюте профиля продавца",
    "operationId": "postV1NormqueryBids",
    "category": "advert",
    "tokens": [
@@ -4393,7 +4454,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "813383904fa9d0e5",
+   "fingerprint": "ef03a482a28cc31a",
    "method": "GET",
    "path": "/api/advert/v2/adverts",
    "hosts": [
@@ -4409,10 +4470,10 @@
    "category": "advert",
    "tokens": [],
    "readonly": true,
-   "deprecated": false
+   "deprecated": true
   },
   {
-   "fingerprint": "5fb10ffbb05da388",
+   "fingerprint": "8bfaded953bd867a",
    "method": "POST",
    "path": "/api/advert/v2/budget",
    "hosts": [
@@ -4431,7 +4492,26 @@
    "deprecated": false
   },
   {
-   "fingerprint": "69850c66878ece02",
+   "fingerprint": "378d6af0e4b3167c",
+   "method": "GET",
+   "path": "/api/advert/v3/adverts",
+   "hosts": [
+    "advert-api.wildberries.ru"
+   ],
+   "file": "08-promotion.yaml",
+   "section": "Маркетинг и продвижение",
+   "tags": [
+    "Кампании"
+   ],
+   "summary": "Информация о кампаниях",
+   "operationId": "getV3Adverts",
+   "category": "",
+   "tokens": [],
+   "readonly": false,
+   "deprecated": false
+  },
+  {
+   "fingerprint": "45be2bc1ccff1d35",
    "method": "GET",
    "path": "/api/v1/calendar/promotions",
    "hosts": [
@@ -4450,7 +4530,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3ea9b9452d3d15b8",
+   "fingerprint": "bd2b8265c3123261",
    "method": "GET",
    "path": "/api/v1/calendar/promotions/details",
    "hosts": [
@@ -4469,7 +4549,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5dae788990ac51a9",
+   "fingerprint": "5c4f7b72c281bdf9",
    "method": "GET",
    "path": "/api/v1/calendar/promotions/nomenclatures",
    "hosts": [
@@ -4488,7 +4568,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "fd77e63d09bd1d89",
+   "fingerprint": "d11b62a3716dcd9b",
    "method": "POST",
    "path": "/api/v1/calendar/promotions/upload",
    "hosts": [
@@ -4507,7 +4587,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "946ed89f3f179918",
+   "fingerprint": "9e8cf997d944261f",
    "method": "DELETE",
    "path": "/api/feedbacks/v1/pins",
    "hosts": [
@@ -4526,7 +4606,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "81842527c2d04259",
+   "fingerprint": "394692e9ababd497",
    "method": "GET",
    "path": "/api/feedbacks/v1/pins",
    "hosts": [
@@ -4545,7 +4625,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "410ff35cde6c3553",
+   "fingerprint": "c2115317bc612f58",
    "method": "POST",
    "path": "/api/feedbacks/v1/pins",
    "hosts": [
@@ -4564,7 +4644,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0d846b2e7dd901c5",
+   "fingerprint": "21a6b574977c20e0",
    "method": "GET",
    "path": "/api/feedbacks/v1/pins/count",
    "hosts": [
@@ -4583,7 +4663,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5a61ae767fb67b70",
+   "fingerprint": "e36b27a0ac5fa2d3",
    "method": "GET",
    "path": "/api/feedbacks/v1/pins/limits",
    "hosts": [
@@ -4602,7 +4682,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ae7997b963b181d5",
+   "fingerprint": "ae1795ff2b3519c8",
    "method": "PATCH",
    "path": "/api/v1/claim",
    "hosts": [
@@ -4621,7 +4701,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "cd922895a4916d3f",
+   "fingerprint": "9e9a4e0dd666d9bc",
    "method": "GET",
    "path": "/api/v1/claims",
    "hosts": [
@@ -4640,7 +4720,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3b5fdc3b61c379d4",
+   "fingerprint": "c37298d048fb6e35",
    "method": "GET",
    "path": "/api/v1/feedback",
    "hosts": [
@@ -4660,7 +4740,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "50972dfdb256622d",
+   "fingerprint": "d86418643ec71589",
    "method": "GET",
    "path": "/api/v1/feedbacks",
    "hosts": [
@@ -4680,7 +4760,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a871976d6c234720",
+   "fingerprint": "41d9e85c0a6741e2",
    "method": "PATCH",
    "path": "/api/v1/feedbacks/answer",
    "hosts": [
@@ -4700,7 +4780,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "45d882be0a9b7eac",
+   "fingerprint": "f28b637a0107e11e",
    "method": "POST",
    "path": "/api/v1/feedbacks/answer",
    "hosts": [
@@ -4720,7 +4800,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8733f864d3f2ac50",
+   "fingerprint": "7ce7d480c4d3b9ba",
    "method": "GET",
    "path": "/api/v1/feedbacks/archive",
    "hosts": [
@@ -4740,7 +4820,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e28270108aa9b8d6",
+   "fingerprint": "6e500f240c937cbf",
    "method": "GET",
    "path": "/api/v1/feedbacks/count",
    "hosts": [
@@ -4760,7 +4840,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "23c348cfaddb1862",
+   "fingerprint": "c8fb152591504d1b",
    "method": "GET",
    "path": "/api/v1/feedbacks/count-unanswered",
    "hosts": [
@@ -4780,7 +4860,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2f2794af56cdae78",
+   "fingerprint": "3bbdd27949bc557a",
    "method": "POST",
    "path": "/api/v1/feedbacks/order/return",
    "hosts": [
@@ -4800,7 +4880,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9f25bcd8d763e0b4",
+   "fingerprint": "ce088fca9c0be6cf",
    "method": "GET",
    "path": "/api/v1/new-feedbacks-questions",
    "hosts": [
@@ -4820,7 +4900,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "adb5dd20c82fd9bd",
+   "fingerprint": "f4e66ae8155ac8bc",
    "method": "GET",
    "path": "/api/v1/question",
    "hosts": [
@@ -4840,7 +4920,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "03aaeac9e8a0b8ce",
+   "fingerprint": "2cf5cf697ad9e3f8",
    "method": "GET",
    "path": "/api/v1/questions",
    "hosts": [
@@ -4860,7 +4940,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b52f0fecf2946e1b",
+   "fingerprint": "4c20e1bc4b32f0b4",
    "method": "PATCH",
    "path": "/api/v1/questions",
    "hosts": [
@@ -4880,7 +4960,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "dc1371e7d5eae460",
+   "fingerprint": "1aceaa26757b81c6",
    "method": "GET",
    "path": "/api/v1/questions/count",
    "hosts": [
@@ -4900,7 +4980,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5f5632f99a6e453d",
+   "fingerprint": "b5fbc814a130ef29",
    "method": "GET",
    "path": "/api/v1/questions/count-unanswered",
    "hosts": [
@@ -4920,7 +5000,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7f4fb614fb2ec4d0",
+   "fingerprint": "8c99829ec0a8e88a",
    "method": "GET",
    "path": "/api/v1/seller/chats",
    "hosts": [
@@ -4939,7 +5019,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e90becdcd1f3f2c7",
+   "fingerprint": "be7ed3e8f7900a92",
    "method": "GET",
    "path": "/api/v1/seller/download/{id}",
    "hosts": [
@@ -4958,7 +5038,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a2d4959c62aec3bb",
+   "fingerprint": "50d07713ea661eb1",
    "method": "GET",
    "path": "/api/v1/seller/events",
    "hosts": [
@@ -4977,7 +5057,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e52e03cd1cc27710",
+   "fingerprint": "59c15d0c1334dde1",
    "method": "POST",
    "path": "/api/v1/seller/message",
    "hosts": [
@@ -4996,7 +5076,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6c6488ad80b96a3d",
+   "fingerprint": "0ce8a76ab8d0a971",
    "method": "GET",
    "path": "/api/tariffs/v1/acceptance/coefficients",
    "hosts": [
@@ -5015,7 +5095,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "61a4f29db182d3d0",
+   "fingerprint": "feac7a4592e262d2",
    "method": "GET",
    "path": "/api/v1/tariffs/box",
    "hosts": [
@@ -5034,7 +5114,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "6f470fb722f3f22f",
+   "fingerprint": "6ca92aa5e47e16a1",
    "method": "GET",
    "path": "/api/v1/tariffs/commission",
    "hosts": [
@@ -5053,7 +5133,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "129648c696282ab6",
+   "fingerprint": "1505668624f8313d",
    "method": "GET",
    "path": "/api/v1/tariffs/pallet",
    "hosts": [
@@ -5072,7 +5152,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "0671684dd45e5f96",
+   "fingerprint": "d276f595e262de71",
    "method": "GET",
    "path": "/api/v1/tariffs/return",
    "hosts": [
@@ -5091,7 +5171,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d5240cd1310a59ac",
+   "fingerprint": "92ccf3c13b0696e1",
    "method": "POST",
    "path": "/api/analytics/v1/order-feed",
    "hosts": [
@@ -5110,7 +5190,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2e95ab99bdba5330",
+   "fingerprint": "1bdf4ed6ab7b6f10",
    "method": "POST",
    "path": "/api/analytics/v1/stocks-report/seller-warehouses",
    "hosts": [
@@ -5132,7 +5212,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "43b76c7754603e41",
+   "fingerprint": "af31b1132967c6b0",
    "method": "POST",
    "path": "/api/analytics/v1/stocks-report/wb-warehouses",
    "hosts": [
@@ -5155,7 +5235,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "79fc579742cdef76",
+   "fingerprint": "d3befbd023f4f1cf",
    "method": "POST",
    "path": "/api/analytics/v2/item-rating",
    "hosts": [
@@ -5177,7 +5257,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "379940536b133967",
+   "fingerprint": "00dd6805d2685757",
    "method": "POST",
    "path": "/api/analytics/v3/sales-funnel/grouped/history",
    "hosts": [
@@ -5196,7 +5276,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "8ef3a9dcb223aeea",
+   "fingerprint": "fee12f842451c3d2",
    "method": "POST",
    "path": "/api/analytics/v3/sales-funnel/products",
    "hosts": [
@@ -5215,7 +5295,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "04202e3981ba4257",
+   "fingerprint": "8223f658e67c64a8",
    "method": "POST",
    "path": "/api/analytics/v3/sales-funnel/products/history",
    "hosts": [
@@ -5234,7 +5314,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "eaf29884d74881dc",
+   "fingerprint": "9d8baee90a39e85e",
    "method": "GET",
    "path": "/api/v2/nm-report/downloads",
    "hosts": [
@@ -5253,7 +5333,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4982533beba9ca42",
+   "fingerprint": "64dc805f3647b2b1",
    "method": "POST",
    "path": "/api/v2/nm-report/downloads",
    "hosts": [
@@ -5272,7 +5352,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e560b3e99b1b39bb",
+   "fingerprint": "dc617abedc46cd28",
    "method": "GET",
    "path": "/api/v2/nm-report/downloads/file/{downloadId}",
    "hosts": [
@@ -5291,7 +5371,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a0535aeefc5dd40d",
+   "fingerprint": "13c555280f761f29",
    "method": "POST",
    "path": "/api/v2/nm-report/downloads/retry",
    "hosts": [
@@ -5310,7 +5390,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "33e95d084543a504",
+   "fingerprint": "a2c05b2746b4f8ee",
    "method": "POST",
    "path": "/api/v2/search-report/product/orders",
    "hosts": [
@@ -5329,7 +5409,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "12e334683693ebb9",
+   "fingerprint": "fc433335dd6f083e",
    "method": "POST",
    "path": "/api/v2/search-report/product/search-texts",
    "hosts": [
@@ -5348,7 +5428,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4e18ffcf57a83312",
+   "fingerprint": "e690d49d14172aee",
    "method": "POST",
    "path": "/api/v2/search-report/report",
    "hosts": [
@@ -5367,7 +5447,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7168be9a64a8c742",
+   "fingerprint": "81cd738d90d003c8",
    "method": "POST",
    "path": "/api/v2/search-report/table/details",
    "hosts": [
@@ -5386,7 +5466,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e33ccb9d3f899c87",
+   "fingerprint": "bcc097f5985628e3",
    "method": "POST",
    "path": "/api/v2/search-report/table/groups",
    "hosts": [
@@ -5405,7 +5485,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "83dfa318cbf3e4d9",
+   "fingerprint": "7e52d13c844f8bc8",
    "method": "POST",
    "path": "/api/v2/stocks-report/offices",
    "hosts": [
@@ -5424,7 +5504,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f177cb62bec4c9ad",
+   "fingerprint": "085c18154c6b2f5b",
    "method": "POST",
    "path": "/api/v2/stocks-report/products/groups",
    "hosts": [
@@ -5443,7 +5523,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5e140e04ced2bf28",
+   "fingerprint": "cbeae1e0ea2af18e",
    "method": "POST",
    "path": "/api/v2/stocks-report/products/products",
    "hosts": [
@@ -5462,7 +5542,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "34de1c5f4b36fbab",
+   "fingerprint": "21dc6fe63d45f0a9",
    "method": "POST",
    "path": "/api/v2/stocks-report/products/sizes",
    "hosts": [
@@ -5481,7 +5561,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e276e49d2a22cac8",
+   "fingerprint": "f2d5882f5c66dfe3",
    "method": "GET",
    "path": "/api/analytics/v1/deductions",
    "hosts": [
@@ -5500,7 +5580,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "548723d3277db908",
+   "fingerprint": "3f826bf773dbbb48",
    "method": "GET",
    "path": "/api/analytics/v1/item-returns",
    "hosts": [
@@ -5512,14 +5592,14 @@
     "Отчёт о возвратах и перемещении товаров"
    ],
    "summary": "Получить отчёт",
-   "operationId": "getV1GoodsReturn",
+   "operationId": "getV1ItemReturns",
    "category": "contentanalytics",
    "tokens": [],
    "readonly": true,
    "deprecated": false
   },
   {
-   "fingerprint": "260adda0f1d54d36",
+   "fingerprint": "85226ea4516caf96",
    "method": "GET",
    "path": "/api/analytics/v1/measurement-penalties",
    "hosts": [
@@ -5538,7 +5618,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "922debebfca1d034",
+   "fingerprint": "b553d89a052d77fb",
    "method": "GET",
    "path": "/api/analytics/v1/warehouse-measurements",
    "hosts": [
@@ -5557,7 +5637,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "40ddc594ec089246",
+   "fingerprint": "7b81355ff449fa7e",
    "method": "GET",
    "path": "/api/v1/acceptance_report",
    "hosts": [
@@ -5576,7 +5656,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3572853d8eefa50a",
+   "fingerprint": "8a4d8bae220a369c",
    "method": "GET",
    "path": "/api/v1/acceptance_report/tasks/{task_id}/download",
    "hosts": [
@@ -5595,7 +5675,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "268a292512770f46",
+   "fingerprint": "6ed23f56d320f3a3",
    "method": "GET",
    "path": "/api/v1/acceptance_report/tasks/{task_id}/status",
    "hosts": [
@@ -5614,7 +5694,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f4bfab7d76655a55",
+   "fingerprint": "d2328cad2bcfaeca",
    "method": "GET",
    "path": "/api/v1/analytics/antifraud-details",
    "hosts": [
@@ -5633,7 +5713,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "31913a19b8e7a60b",
+   "fingerprint": "36bc269b85d612d1",
    "method": "GET",
    "path": "/api/v1/analytics/banned-products/blocked",
    "hosts": [
@@ -5652,7 +5732,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "892ef69f881cd099",
+   "fingerprint": "1bd5afce5e01aebf",
    "method": "GET",
    "path": "/api/v1/analytics/brand-share",
    "hosts": [
@@ -5671,7 +5751,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "3003bb9e82cd9ed5",
+   "fingerprint": "ef5b1f205af7c455",
    "method": "GET",
    "path": "/api/v1/analytics/brand-share/brands",
    "hosts": [
@@ -5690,7 +5770,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a0f3470a614b6cc8",
+   "fingerprint": "a2af86b55480eeb5",
    "method": "GET",
    "path": "/api/v1/analytics/brand-share/parent-subjects",
    "hosts": [
@@ -5709,7 +5789,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4ede30eba3479260",
+   "fingerprint": "90413a33d92a4ef9",
    "method": "POST",
    "path": "/api/v1/analytics/excise-report",
    "hosts": [
@@ -5728,7 +5808,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "a53af7945efdf9e3",
+   "fingerprint": "f5c0f94092d783f8",
    "method": "GET",
    "path": "/api/v1/analytics/goods-labeling",
    "hosts": [
@@ -5747,26 +5827,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4eb55622cbabdb82",
-   "method": "GET",
-   "path": "/api/v1/analytics/goods-return",
-   "hosts": [
-    "seller-analytics-api.wildberries.ru"
-   ],
-   "file": "12-reports.yaml",
-   "section": "Отчёты",
-   "tags": [
-    "Отчёт о возвратах и перемещении товаров"
-   ],
-   "summary": "Получить отчёт",
-   "operationId": "getV1AnalyticsGoodsReturn",
-   "category": "contentanalytics",
-   "tokens": [],
-   "readonly": true,
-   "deprecated": true
-  },
-  {
-   "fingerprint": "27f27ddeda48f42d",
+   "fingerprint": "3c946ccbf55ec9ee",
    "method": "GET",
    "path": "/api/v1/analytics/region-sale",
    "hosts": [
@@ -5785,7 +5846,7 @@
    "deprecated": true
   },
   {
-   "fingerprint": "1f5fe8ea4f50144f",
+   "fingerprint": "2dcc1adc2b4eb017",
    "method": "GET",
    "path": "/api/v1/paid_storage",
    "hosts": [
@@ -5804,7 +5865,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "9dc980f263f3ca9e",
+   "fingerprint": "cdb4da97dbf90adb",
    "method": "GET",
    "path": "/api/v1/paid_storage/tasks/{task_id}/download",
    "hosts": [
@@ -5823,7 +5884,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "d381d9493e6f9b60",
+   "fingerprint": "69154a420832eff1",
    "method": "GET",
    "path": "/api/v1/paid_storage/tasks/{task_id}/status",
    "hosts": [
@@ -5842,12 +5903,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "2a49fc6f167f3ed0",
+   "fingerprint": "c90460984e240ae2",
    "method": "GET",
    "path": "/api/v1/supplier/orders",
    "hosts": [
-    "statistics-api.wildberries.ru",
-    "statistics-api-sandbox.wildberries.ru"
+    "statistics-api.wildberries.ru"
    ],
    "file": "12-reports.yaml",
    "section": "Отчёты",
@@ -5862,12 +5922,11 @@
    "deprecated": false
   },
   {
-   "fingerprint": "f15edb7be7983e93",
+   "fingerprint": "d266e1df695d996a",
    "method": "GET",
    "path": "/api/v1/supplier/sales",
    "hosts": [
-    "statistics-api.wildberries.ru",
-    "statistics-api-sandbox.wildberries.ru"
+    "statistics-api.wildberries.ru"
    ],
    "file": "12-reports.yaml",
    "section": "Отчёты",
@@ -5882,7 +5941,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "85f7b1e7362435ba",
+   "fingerprint": "3e35c841ef683434",
    "method": "GET",
    "path": "/api/v1/warehouse_remains",
    "hosts": [
@@ -5901,7 +5960,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "bcf8ea757e5f127c",
+   "fingerprint": "bea9df9d94c4a27a",
    "method": "GET",
    "path": "/api/v1/warehouse_remains/tasks/{task_id}/download",
    "hosts": [
@@ -5920,7 +5979,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "168a56fc0efa8887",
+   "fingerprint": "2c3f1939ff3e177a",
    "method": "GET",
    "path": "/api/v1/warehouse_remains/tasks/{task_id}/status",
    "hosts": [
@@ -5939,7 +5998,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "5a9e4e460fd39175",
+   "fingerprint": "640fe4e9b5de6722",
    "method": "POST",
    "path": "/api/finance/v1/acquiring/detailed",
    "hosts": [
@@ -5961,7 +6020,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "7cdeaa81272d25c5",
+   "fingerprint": "050d65bf2a7146dc",
    "method": "POST",
    "path": "/api/finance/v1/acquiring/detailed/{reportId}",
    "hosts": [
@@ -5983,7 +6042,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "b4c164f726e8bf0b",
+   "fingerprint": "9d35f1ab06db69c9",
    "method": "POST",
    "path": "/api/finance/v1/acquiring/list",
    "hosts": [
@@ -6005,7 +6064,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "67c5d550bbd0817c",
+   "fingerprint": "30335d385b2ef876",
    "method": "POST",
    "path": "/api/finance/v1/sales-reports/detailed",
    "hosts": [
@@ -6024,7 +6083,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "e66391a039ec610f",
+   "fingerprint": "820c924b1b25e9d0",
    "method": "POST",
    "path": "/api/finance/v1/sales-reports/detailed/{reportId}",
    "hosts": [
@@ -6046,7 +6105,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "dd5190d0312cd531",
+   "fingerprint": "bda63a922dc66245",
    "method": "POST",
    "path": "/api/finance/v1/sales-reports/list",
    "hosts": [
@@ -6068,7 +6127,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "4b3522cab7de725d",
+   "fingerprint": "7cd948f1e9bffaf5",
    "method": "GET",
    "path": "/api/v1/account/balance",
    "hosts": [
@@ -6087,7 +6146,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "562a9c652dff52de",
+   "fingerprint": "962203188fadd054",
    "method": "GET",
    "path": "/api/v1/documents/categories",
    "hosts": [
@@ -6106,7 +6165,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "cc2eb3ddd34332fe",
+   "fingerprint": "81b177f9d5efc4ea",
    "method": "GET",
    "path": "/api/v1/documents/download",
    "hosts": [
@@ -6125,7 +6184,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "ac4d734a76caf375",
+   "fingerprint": "27165866442486b6",
    "method": "POST",
    "path": "/api/v1/documents/download/all",
    "hosts": [
@@ -6144,7 +6203,7 @@
    "deprecated": false
   },
   {
-   "fingerprint": "53e6a27011f46e63",
+   "fingerprint": "4822e5b4ca3ba1f1",
    "method": "GET",
    "path": "/api/v1/documents/list",
    "hosts": [

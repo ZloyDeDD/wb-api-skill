@@ -1,5 +1,404 @@
 # Изменения Wildberries API
 
+## 2026-11-09
+
+Источник: dev.wildberries.ru. Эндпоинтов: 307 → 310.
+
+### Добавлены эндпоинты (4)
+- `GET /api/advert/v3/adverts` — Информация о кампаниях (08-promotion.yaml)
+- `GET /api/communications/v1/notifications` — Получить уведомления портала продавцов (01-general.yaml)
+- `GET /api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points` — Получить список пунктов отгрузки поставки (03-orders-fbs.yaml)
+- `PATCH /api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer` — Перевести сборочные задания из доставки на сборку (03-orders-fbs.yaml)
+
+### Удалены эндпоинты (1)
+- `GET /api/v1/analytics/goods-return` — Получить отчёт (12-reports.yaml)
+
+### Изменены (306)
+- `DELETE /adv/v0/normquery/bids` — Удалить ставки поисковых кластеров (08-promotion.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/feedbacks/v1/pins` — Открепить отзывы (09-communications.yaml)
+- `DELETE /api/supplies/v1/drafts/{draftId}` — Удалить черновик (07-orders-fbw.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/supplies/v1/drafts/{draftId}/items` — Удалить товары из черновика (07-orders-fbw.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v1/user` — Удалить пользователя (01-general.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v3/orders/{orderId}/meta` — Удалить идентификаторы маркировки сборочного задания (03-orders-fbs.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v3/passes/{passId}` — Удалить пропуск (03-orders-fbs.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v3/stocks/{warehouseId}` — Удалить остатки товаров (02-items.yaml)
+  - - ответ 400 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - - ответ 403 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - - ответ 404 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - - ответ 409 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - ~ ответ 400 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 400 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 403 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+  - ~ ответ 404 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 404 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 409: Ошибка удаления остатков → Конфликт
+  - ~ ответ 409 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 409 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+- `DELETE /api/v3/supplies/{supplyId}` — Удалить поставку (03-orders-fbs.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v3/supplies/{supplyId}/trbx` — Удалить грузоместа из поставки (03-orders-fbs.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `DELETE /api/v3/warehouses/{warehouseId}` — Удалить склад продавца (02-items.yaml)
+  - - ответ 403 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - - ответ 404 application/json.data: object, необяз. — Дополнительные данные ошибки
+  - ~ ответ 403 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 403 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+  - ~ ответ 404 application/json.code: string, необяз. — Код ошибки → string, обяз. — Код ошибки
+  - ~ ответ 404 application/json.message: string, необяз. — Описание ошибки → string, обяз. — Детали ошибки
+- `DELETE /content/v2/tag/{id}` — Удаление ярлыка (02-items.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /adv/v0/delete` — Удаление кампании (08-promotion.yaml)
+  - ~ description: Метод удаляет [кампании](/openapi/promotion#tag/campaigns/operation/getV2Adverts) в статусе `4` — готова к за… → Метод удаляет [кампании](/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусе `4` — готова к за…
+- `GET /adv/v0/pause` — Пауза кампании (08-promotion.yaml)
+  - ~ description: Метод ставит [кампании](/openapi/promotion#tag/campaigns/operation/getV2Adverts) в статусе `9` — активна — на… → Метод ставит [кампании](/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусе `9` — активна — на…
+- `GET /adv/v0/start` — Запуск кампании (08-promotion.yaml)
+  - ~ description: Метод запускает [кампании](/openapi/promotion#tag/campaigns/operation/getV2Adverts) в статусах `4` — готово к… → Метод запускает [кампании](/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусах `4` — готово к…
+- `GET /adv/v0/stop` — Завершение кампании (08-promotion.yaml)
+  - ~ description: Метод завершает [кампании](/openapi/promotion#tag/campaigns/operation/getV2Adverts) в статусах: - `9` — актив… → Метод завершает [кампании](/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусах: - `9` — актив…
+- `GET /adv/v1/advert` — Информация о медиакампании (08-promotion.yaml)
+- `GET /adv/v1/adverts` — Список медиакампаний (08-promotion.yaml)
+- `GET /adv/v1/balance` — Баланс (08-promotion.yaml)
+  - ~ ответ 200 application/json.balance: integer, необяз. — Счёт в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, необяз. — Счёт в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.bonus: integer, необяз. — Бонусы в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, необяз. — Бонусы в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.cashbacks[].sum: integer, необяз. — Промо-бонусы в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, необяз. — Промо-бонусы в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.currency: string<ISO 4217>, необяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, необяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.net: integer, необяз. — Баланс в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, необяз. — Баланс в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+- `GET /adv/v1/budget` — Бюджет кампании (08-promotion.yaml)
+  - ~ description: Метод будет отключен [16 ноября](https://dev.wildberries.ru/release-notes?id=582).  Лимит запросов на один ак… → Метод будет отключен [16 ноября](/release-notes?id=582).  Лимит запросов на один профиль продавца: | Тип | Пе…
+  - ~ ответ 200 application/json.currency: string<ISO 4217>, необяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, необяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.total: integer, необяз. — Бюджет кампании в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, необяз. — Бюджет кампании в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+- `GET /adv/v1/count` — Количество медиакампаний (08-promotion.yaml)
+- `GET /adv/v1/payments` — Получение истории пополнений счёта (08-promotion.yaml)
+  - ~ description: Метод возвращает историю пополнений счёта **WB Продвижение** за заданный период.  Лимит запросов на один акка… → Метод возвращает историю пополнений счёта **WB Продвижение** за заданный период.  Лимит запросов на один проф…
+  - ~ ответ 200 application/json.[].currency: string<ISO 4217>, необяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, необяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+- `GET /adv/v1/promotion/count` — Списки кампаний (08-promotion.yaml)
+  - ~ description: Метод возвращает списки всех [рекламных кампаний](/openapi/promotion#tag/campaigns/operation/getV2Adverts) пр… → Метод возвращает списки всех [кампаний](/openapi/promotion#tag/campaigns/operation/getV3Adverts) продавца с и…
+- `GET /adv/v1/supplier/subjects` — Предметы для кампаний (08-promotion.yaml)
+- `GET /adv/v1/upd` — Получение истории затрат (08-promotion.yaml)
+  - ~ description: Метод формирует список фактических затрат на рекламные кампании за заданный период.  Лимит запросов на один а… → Метод формирует список фактических затрат на рекламные кампании за заданный период.  Лимит запросов на один п…
+  - ~ ответ 200 application/json.[].updSum: integer, необяз. — Выставленная сумма в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finance… → integer, необяз. — Выставленная сумма в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+- `GET /adv/v3/fullstats` — Статистика кампаний (08-promotion.yaml)
+  - ~ ответ 200 application/json.[].cpc: number<double>, обяз. — Средняя стоимость клика в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/fi… → number<double>, обяз. — Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/fin…
+  - ~ ответ 200 application/json.[].currency: string<ISO 4217>, обяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, обяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.[].days[].cpc: number, обяз. — Средняя стоимость клика в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/fi… → number, обяз. — Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/fin…
+  - ~ ответ 200 application/json.[].days[].sum: number, обяз. — Затраты в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → number, обяз. — Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.[].days[].sum_price: number, обяз. — Заказов на сумму в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → number, обяз. — Заказов на сумму в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.[].sum: number<double>, обяз. — Затраты в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → number<double>, обяз. — Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.[].sum_price: number<double>, обяз. — Сумма заказов в базовых единицах валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → number<double>, обяз. — Сумма заказов в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+- `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров (08-promotion.yaml)
+  - ~ ответ 200 application/json.base.competitiveBid.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.base.leadersBid.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.base.top2.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.levels[].range11To34.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.levels[].range1To2.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.levels[].range3To10.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.normQueries[].reachMax.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.normQueries[].reachMax.bidKopecksMin: integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.… → integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.r…
+  - ~ ответ 200 application/json.normQueries[].reachMedium.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.normQueries[].reachMedium.bidKopecksMin: integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.… → integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.r…
+  - ~ ответ 200 application/json.normQueries[].reachMin.bidKopecks: integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberrie… → integer, необяз. — Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries…
+  - ~ ответ 200 application/json.normQueries[].reachMin.bidKopecksMin: integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.… → integer, необяз. — Минимальная ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.r…
+- `GET /api/advert/v0/daily-limits` — Получить настройки дневных лимитов кампаний (08-promotion.yaml)
+  - ~ ответ 200 application/json.adverts[].dailyLimit: integer<int64>, обяз. — Размер дневного лимита в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberr… → integer<int64>, обяз. — Размер дневного лимита в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberri…
+  - ~ ответ 200 application/json.adverts[].spentToday: integer<int64>, обяз. — Потрачено сегодня в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.r… → integer<int64>, обяз. — Потрачено сегодня в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru…
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/advert/v1/config` — Конфигурационные значения продвижения (08-promotion.yaml)
+  - ~ description: Метод возвращает валюту, код валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) и допу… → Метод возвращает валюту, код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) и допус…
+  - ~ ответ 200 application/json.cpcStep: integer<int64>, обяз. — Шаг ставки в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.ru/campa… → integer<int64>, обяз. — Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campai…
+  - ~ ответ 200 application/json.cpmStep: integer<int64>, обяз. — Шаг ставки в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.ru/campa… → integer<int64>, обяз. — Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campai…
+  - ~ ответ 200 application/json.currency: string<ISO 4217>, обяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, обяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.currencyCode: integer, обяз. — Код валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → integer, обяз. — Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.minTopUp: integer<int64>, обяз. — Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [аккаунта продавц… → integer<int64>, обяз. — Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца…
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/advert/v2/adverts` — Информация о кампаниях (08-promotion.yaml)
+  - - ответ 200 application/json.adverts[].timestamps.deleted: string<date-time>, обяз. — Время удаления кампании. Если кампания не удалена, время указывается в будущем
+  - ~ deprecated: нет → да
+  - ~ description: Метод возвращает информацию о рекламных кампаниях с единой или ручной ставкой по их статусам, типам оплаты и … → Метод будет отключен [10 января](https://dev.wildberries.ru/release-notes?id=597).  Лимит запросов на один пр…
+  - ~ ответ 200 application/json.adverts[].currency: string<ISO 4217>, необяз. — Валюта [аккаунта продавца](https://cmp.wildberries.ru/campaigns/finances) → string<ISO 4217>, необяз. — Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+  - ~ ответ 200 application/json.adverts[].nm_settings[].bids_kopecks: object, обяз. — Ставка в разменных единицах — 0,01 от базовой валюты [аккаунта продавца](https://cmp.wildberries.ru/campaigns… → object, обяз. — Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/…
+- `GET /api/analytics/v1/deductions` — Подмены и неверные вложения (12-reports.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/analytics/v1/item-returns` — Получить отчёт (12-reports.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ description: Метод возвращает отчёт о [возвратах товаров продавцу](https://seller.wildberries.ru/return-transfer-reports). → Метод возвращает отчёт о [возвратах товаров продавцу](https://seller.wildberries.ru/return-transfer-reports).…
+  - ~ operationId: getV1GoodsReturn → getV1ItemReturns
+- `GET /api/analytics/v1/measurement-penalties` — Удержания за занижение габаритов упаковки (12-reports.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/analytics/v1/warehouse-measurements` — Замеры склада (12-reports.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/common/v1/rating` — Получить рейтинг продавца (01-general.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/common/v1/subscriptions` — Получить информацию о подписке Джем (01-general.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/common/v1/tariff-constructor/options` — Получить информацию об опциях Конструктора тарифов (01-general.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/communications/v2/news` — Получить новости портала продавцов (01-general.yaml)
+  - ~ description: Метод позволяет получать новости портала продавцов.  Для получения успешного ответа необходимо указать один и… → Метод позволяет получать [новости](https://seller.wildberries.ru/news-v2) портала продавцов.  Для получения у…
+  - ~ summary: Получение новостей портала продавцов → Получить новости портала продавцов
+  - ~ tags: API новостей → API коммуникаций
+- `GET /api/content/v1/brands` — Бренды (02-items.yaml)
+  - ~ description: Метод возвращает список брендов по ID предмета.  Лимит запросов на один аккаунт продавца: | Тип | Период | Ли… → Метод возвращает список брендов по ID предмета.  Лимит запросов на один профиль продавца: | Тип | Период | Ли…
+- `GET /api/content/v2/directory/okpd` — Код ОКПД2 предмета (02-items.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/content/v2/directory/okpd/all` — Список кодов ОКПД2 (02-items.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/content/v2/directory/tnved/all` — Список кодов ТН ВЭД (02-items.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/feedbacks/v1/pins` — Список закреплённых и откреплённых отзывов (09-communications.yaml)
+- `GET /api/feedbacks/v1/pins/count` — Количество закреплённых и откреплённых отзывов (09-communications.yaml)
+  - ~ description: Метод возвращает количество закреплённых и откреплённых отзывов за заданный период.  Лимит запросов на один а… → Метод возвращает количество закреплённых и откреплённых отзывов за заданный период.  Лимит запросов на один п…
+- `GET /api/feedbacks/v1/pins/limits` — Лимиты закреплённых отзывов (09-communications.yaml)
+  - ~ description: Метод возвращает лимиты закреплённых отзывов по тарифу и подписке.  Лимит запросов на один аккаунт продавца д… → Метод возвращает лимиты закреплённых отзывов по тарифу и подписке.  Лимит запросов на один профиль продавца д…
+- `GET /api/marketplace/v3/fbs/dictionaries/countries/oksm` — Получить список стран ОКСМ (03-orders-fbs.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+- `GET /api/marketplace/v3/fbs/orders/archive` — Получить список архивных сборочных заданий (03-orders-fbs.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/marketplace/v3/fbs/settings/autoreturns` — Получить настройки автовозврата продавца (03-orders-fbs.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+  - ~ ответ 406: Неприменимо для данного аккаунта → Неприменимо для данного профиля
+- `GET /api/marketplace/v3/fbs/settings/autoreturns/subcategories/restricted` — Получить предметы, которые не хранятся на складах WB (03-orders-fbs.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/marketplace/v3/fbs/shipping-points` — Получить список пунктов отгрузки поставок (03-orders-fbs.yaml)
+  - + ответ 200 application/json.shippingPoints[].available: boolean, обяз. — Доступен ли пункт для отгрузки поставки: - `true` — доступен - `false` — недоступен. Возвращается для ПВЗ, ес…
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ deprecated: нет → да
+  - ~ description: Метод возвращает доступные пункты отгрузки поставок с фильтрами: - по населённым пунктам России - по типам то… → Метод будет отключен [20 ноября](https://dev.wildberries.ru/release-notes?id=585).  Лимит запросов на один пр…
+- `GET /api/marketplace/v3/fbs/supplies/{supplyId}/stickers/spot` — Получить QR-код СПОТ (03-orders-fbs.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+- `GET /api/marketplace/v3/supplies/{supplyId}/order-ids` — Получить ID сборочных заданий поставки (03-orders-fbs.yaml)
+  - ~ description: Метод возвращает список ID сборочных заданий, закреплённых за поставкой.  Лимит запросов на один аккаунт прод… → Метод возвращает список ID сборочных заданий, закреплённых за поставкой.  Лимит запросов на один профиль прод…
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/supplies/v1/discrepancies/{supplyId}` — Расхождения в поставке (07-orders-fbw.yaml)
+  - - ответ 403 application/json.detail: string, обяз. — Подробное описание ошибки
+  - - ответ 403 application/json.origin: string, обяз. — Сервис, в котором произошла ошибка
+  - - ответ 403 application/json.requestId: string, обяз. — ID запроса
+  - - ответ 403 application/json.status: integer, обяз. — HTTP-статус код
+  - - ответ 403 application/json.title: string, обяз. — Краткое описание ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/supplies/v1/drafts` — Список черновиков (07-orders-fbw.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/supplies/v1/drafts/{draftId}/items` — Список товаров в черновике (07-orders-fbw.yaml)
+  - + ответ 402: Требуется платёж
+  - + ответ 402 application/problem+json.detail: string, необяз. — Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
+  - + ответ 402 application/problem+json.title: string, необяз. — Заголовок ошибки
+  - ~ ответ 403 application/problem+json.detail: string, необяз. — Детали ошибки → string, обяз. — Детали ошибки
+  - ~ ответ 403 application/problem+json.origin: string, необяз. — ID внутреннего сервиса WB → string, обяз. — ID внутреннего сервиса WB
+  - ~ ответ 403 application/problem+json.requestId: string, необяз. — ID запроса → string, обяз. — ID запроса
+  - ~ ответ 403 application/problem+json.status: number, необяз. — HTTP статус-код → number, обяз. — HTTP статус-код
+  - ~ ответ 403 application/problem+json.statusText: string, необяз. — Расшифровка HTTP статус-кода → string, обяз. — Расшифровка HTTP статус-кода
+  - ~ ответ 403 application/problem+json.timestamp: string<date-time>, необяз. — Дата и время запроса → string<date-time>, обяз. — Дата и время запроса
+  - ~ ответ 403 application/problem+json.title: string, необяз. — Заголовок ошибки → string, обяз. — Заголовок ошибки
+- `GET /api/tariffs/v1/acceptance/coefficients` — Тарифы на поставку (10-rates.yaml)
+  - ~ description: Метод [временно отключён](https://dev.wildberries.ru/release-notes?id=570)  Лимит запросов на один аккаунт пр… → Метод [временно отключён](/release-notes?id=570)  Лимит запросов на один профиль продавца: | Тип | Период | Л…
+- `GET /api/v1/acceptance_report` — Создать отчёт (12-reports.yaml)
+- `GET /api/v1/acceptance_report/tasks/{task_id}/download` — Получить отчёт (12-reports.yaml)
+- `GET /api/v1/acceptance_report/tasks/{task_id}/status` — Проверить статус (12-reports.yaml)
+- `GET /api/v1/account/balance` — Получить баланс продавца (13-finances.yaml)
+- …ещё 246
+
 ## 2026-10-06
 
 Источник: dev.wildberries.ru. Эндпоинтов: 305 → 307.
