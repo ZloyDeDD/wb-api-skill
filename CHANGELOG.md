@@ -1,5 +1,258 @@
 # Изменения Wildberries API
 
+## 2026-12-15
+
+Источник: dev.wildberries.ru. Эндпоинтов: 310 → 312.
+
+### Добавлены эндпоинты (9)
+- `GET /api/advert/v0/positions` — Позиции карточек товаров в поисковой выдаче (08-promotion.yaml)
+- `GET /api/advert/v4/fullstats` — Плоская статистика кампаний (08-promotion.yaml)
+- `PATCH /api/marketplace/v3/fbs/supplies/waybill` — Установить ID ЭТрН поставок (03-orders-fbs.yaml)
+- `POST /advert/v1/media/campaigns/stats` — Статистика медиакампаний (08-promotion.yaml)
+- `POST /advert/v1/media/creatives/stats` — Статистика креативов медиакампаний (08-promotion.yaml)
+- `POST /advert/v1/media/groups/stats` — Статистика групп объявлений (08-promotion.yaml)
+- `POST /api/marketplace/v3/dbw/orders/status/cancel` — Отменить сборочные задания (04-orders-dbw.yaml)
+- `POST /api/marketplace/v3/dbw/orders/status/confirm` — Перевести сборочные задания на сборку (04-orders-dbw.yaml)
+- `POST /api/marketplace/v3/fbs/supplies/waybill/status` — Получить статусы обработки ЭТрН поставок (03-orders-fbs.yaml)
+
+### Удалены эндпоинты (7)
+- `GET /adv/v1/budget` — Бюджет кампании (08-promotion.yaml)
+- `GET /api/marketplace/v3/fbs/dictionaries/countries/oksm` — Получить список стран ОКСМ (03-orders-fbs.yaml)
+- `GET /api/marketplace/v3/fbs/shipping-points` — Получить список пунктов отгрузки поставок (03-orders-fbs.yaml)
+- `GET /api/marketplace/v3/fbs/supplies/{supplyId}/stickers/spot` — Получить QR-код СПОТ (03-orders-fbs.yaml)
+- `GET /api/v1/analytics/region-sale` — Получить отчёт (12-reports.yaml)
+- `POST /api/marketplace/v3/fbs/supplies/spot/list` — Получить данные СПОТ для списка поставок (03-orders-fbs.yaml)
+- `PUT /api/marketplace/v3/fbs/supplies/{supplyId}/spot` — Добавить данные СПОТ в поставку (03-orders-fbs.yaml)
+
+### Изменены (104)
+- `DELETE /api/v3/supplies/{supplyId}` — Удалить поставку (03-orders-fbs.yaml)
+- `DELETE /content/v2/tag/{id}` — Удаление ярлыка (02-items.yaml)
+- `GET /adv/v1/count` — Количество медиакампаний (08-promotion.yaml)
+  - ~ ответ 200 application/json.adverts: object, необяз. → object, обяз.
+  - ~ ответ 200 application/json.all: integer, необяз. — Общее количество медиакампаний всех статусов и типов → integer, обяз. — Общее количество медиакампаний всех статусов и типов
+- `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров (08-promotion.yaml)
+  - ~ ответ 200 application/json.advertId: integer<int64>, необяз. — ID кампании → integer<int64>, обяз. — ID кампании
+  - ~ ответ 200 application/json.levels: array, необяз. — Рекомендуемые ставки для карточек товаров → array, обяз. — Рекомендуемые ставки для карточек товаров
+  - ~ ответ 200 application/json.nmId: integer<int64>, необяз. — Артикул WB → integer<int64>, обяз. — Артикул WB
+  - ~ ответ 200 application/json.normQueries: array, необяз. — Рекомендуемые ставки для поисковых кластеров → array, обяз. — Рекомендуемые ставки для поисковых кластеров
+  - ~ ответ 200 application/json.normQueries[].normQuery: string, необяз. — Поисковый кластер → string, обяз. — Поисковый кластер
+  - ~ ответ 200 application/json.paymentType: string, необяз. — Тип оплаты: - `cpc` — за клики; enum: cpc → string, обяз. — Тип оплаты: - `cpc` — за клики; enum: cpc
+- `GET /api/advert/v3/adverts` — Информация о кампаниях (08-promotion.yaml)
+  - + x-category: advert
+  - + ответ 200 application/json.adverts[].advertId: integer, обяз. — ID кампании
+  - + ответ 200 application/json.adverts[].nms[].bids[]: object, необяз.
+  - + ответ 200 application/json.adverts[].timestamps.ended: string<date-time>, обяз. — Время завершения кампании
+  - - ответ 200 application/json.adverts[].id: integer, обяз. — ID кампании
+  - - ответ 200 application/json.adverts[].nms[].bids.recommendations: integer<int64>, обяз. — Ставка в рекомендациях
+  - - ответ 200 application/json.adverts[].nms[].bids.search: integer<int64>, обяз. — Ставка в поиске
+  - - ответ 200 application/json.adverts[].settings.placements.recommendations: boolean, обяз. — Размещение в рекомендациях: - `false` — выключено - `true` — включено
+  - - ответ 200 application/json.adverts[].settings.placements.search: boolean, обяз. — Размещение в поиске: - `false` — выключено - `true` — включено
+  - ~ ответ 200 application/json.adverts[].nms[].bids: object, обяз. → array, обяз. — Ставки
+  - ~ ответ 200 application/json.adverts[].settings.placements: object, обяз. → any, обяз.
+- `GET /api/analytics/v1/item-returns` — Получить отчёт (12-reports.yaml)
+- `GET /api/communications/v1/notifications` — Получить уведомления портала продавцов (01-general.yaml)
+- `GET /api/content/v2/directory/okpd` — Код ОКПД2 предмета (02-items.yaml)
+  - ~ description: Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/work-with-products#tag/categoriesSubcategoriesA… → Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/item-management#tag/categoriesSubcategoriesAndC…
+- `GET /api/content/v2/directory/tnved/all` — Список кодов ТН ВЭД (02-items.yaml)
+- `GET /api/marketplace/v3/fbs/orders/archive` — Получить список архивных сборочных заданий (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.orders[].crossBorder.parcel: string, необяз. — ID посылки → string, обяз. — ID посылки
+  - ~ ответ 200 application/json.orders[].metaDetails[].decision: string, необяз. — [Статусы проверки идентификаторов маркировки](/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/r… → string, обяз. — [Статусы проверки идентификаторов маркировки](/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/r…
+  - ~ ответ 200 application/json.orders[].metaDetails[].key: string, необяз. — Идентификатор маркировки → string, обяз. — Идентификатор маркировки
+  - ~ ответ 200 application/json.orders[].metaDetails[].value: string, необяз. — Значение идентификатора маркировки → string, обяз. — Значение идентификатора маркировки
+  - ~ ответ 200 application/json.orders[].options.isB2B: boolean, необяз. — Признак B2B-продажи: - `false` — не B2B-продажа - `true` — B2B-продажа → boolean, обяз. — Признак B2B-продажи: - `false` — не B2B-продажа - `true` — B2B-продажа
+- `GET /api/marketplace/v3/fbs/settings/autoreturns` — Получить настройки автовозврата продавца (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.type: string, обяз. — Тип автовозврата: - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](/op…; enum: allToWarehouse, allToPickupPoint, manual → string, обяз. — Тип автовозврата: - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](./o…; enum: allToWarehouse, allToPickupPoint, manual
+- `GET /api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points` — Получить список пунктов отгрузки поставки (03-orders-fbs.yaml)
+  - ~ description: Метод возвращает доступные пункты отгрузки для указанной поставки. Используйте данные этого метода, чтобы уст… → Метод возвращает доступные пункты отгрузки для указанной поставки.  Предназначен для продавцов из РФ. Использ…
+- `GET /api/supplies/v1/discrepancies/{supplyId}` — Расхождения в поставке (07-orders-fbw.yaml)
+  - ~ ответ 403 application/problem+json.detail: string, обяз. — Детали ошибки → string, обяз. — Подробное описание ошибки
+  - ~ ответ 403 application/problem+json.origin: string, обяз. — ID внутреннего сервиса WB → string, обяз. — Сервис, в котором произошла ошибка
+  - ~ ответ 403 application/problem+json.status: number, обяз. — HTTP статус-код → integer, обяз. — HTTP-статус код
+  - ~ ответ 403 application/problem+json.title: string, обяз. — Заголовок ошибки → string, обяз. — Краткое описание ошибки
+- `GET /api/v1/acceptance_report/tasks/{task_id}/download` — Получить отчёт (12-reports.yaml)
+  - ~ ответ 200 application/json.[].count: integer, необяз. — Количество товаров, шт. → integer, обяз. — Количество товаров, шт.
+  - ~ ответ 200 application/json.[].giCreateDate: string<date>, необяз. — Дата создания поставки → string<date>, обяз. — Дата создания поставки
+  - ~ ответ 200 application/json.[].incomeId: integer, необяз. — Номер поставки → integer, обяз. — Номер поставки
+  - ~ ответ 200 application/json.[].nmID: integer, необяз. — Артикул WB → integer, обяз. — Артикул WB
+  - ~ ответ 200 application/json.[].shkCreateDate: string<date>, необяз. — Дата приёмки → string<date>, обяз. — Дата приёмки
+  - ~ ответ 200 application/json.[].subjectName: string, необяз. — Предмет → string, обяз. — Предмет
+  - ~ ответ 200 application/json.[].total: number, необяз. — Суммарная стоимость приёмки, ₽ с копейками → number, обяз. — Суммарная стоимость приёмки, ₽ с копейками
+- `GET /api/v1/analytics/banned-products/blocked` — Получить отчёт (12-reports.yaml)
+  - ~ ответ 200 application/json.report: array, необяз. — Отчёт → array, обяз. — Отчёт
+  - ~ ответ 200 application/json.report[].brand: string, необяз. — Бренд → string, обяз. — Бренд
+  - ~ ответ 200 application/json.report[].nmId: integer, необяз. — Артикул WB → integer, обяз. — Артикул WB
+  - ~ ответ 200 application/json.report[].reason: string, необяз. — Причина блокировки → string, обяз. — Причина блокировки
+  - ~ ответ 200 application/json.report[].title: string, необяз. — Наименование товара → string, обяз. — Наименование товара
+  - ~ ответ 200 application/json.report[].vendorCode: string, необяз. — Артикул продавца → string, обяз. — Артикул продавца
+- `GET /api/v1/feedback` — Получить отзыв по ID (09-communications.yaml)
+- `GET /api/v1/feedbacks` — Список отзывов (09-communications.yaml)
+- `GET /api/v1/feedbacks/archive` — Список архивных отзывов (09-communications.yaml)
+- `GET /api/v1/feedbacks/count` — Количество отзывов (09-communications.yaml)
+- `GET /api/v1/feedbacks/count-unanswered` — Необработанные отзывы (09-communications.yaml)
+- `GET /api/v1/new-feedbacks-questions` — Непросмотренные отзывы и вопросы (09-communications.yaml)
+- `GET /api/v1/paid_storage/tasks/{task_id}/download` — Получить отчёт (12-reports.yaml)
+  - ~ ответ 200 application/json.[].barcode: string, необяз. — Баркод → string, обяз. — Баркод
+  - ~ ответ 200 application/json.[].barcodesCount: integer, необяз. — Количество единиц товара (штук), подлежащих тарифицированию за расчётные сутки → integer, обяз. — Количество единиц товара (штук), подлежащих тарифицированию за расчётные сутки
+  - ~ ответ 200 application/json.[].brand: string, необяз. — Бренд → string, обяз. — Бренд
+  - ~ ответ 200 application/json.[].calcType: string, необяз. — Способ расчёта → string, обяз. — Способ расчёта
+  - ~ ответ 200 application/json.[].chrtId: integer<uint64>, необяз. — ID размера для этого артикула WB → integer<uint64>, обяз. — ID размера для этого артикула WB
+  - ~ ответ 200 application/json.[].date: string, необяз. — Дата, за которую был расчёт или перерасчёт → string, обяз. — Дата расчёта или перерасчёта
+  - ~ ответ 200 application/json.[].giId: integer, необяз. — ID поставки → integer, обяз. — ID поставки
+  - ~ ответ 200 application/json.[].logWarehouseCoef: number, необяз. — Коэффициент логистики и хранения. [На данный момент](/release-notes?id=570) может быть только `0` → number, обяз. — Коэффициент логистики и хранения. [На данный момент](/release-notes?id=570) может быть только `0`
+  - ~ ответ 200 application/json.[].loyaltyDiscount: number, необяз. — Скидка программы лояльности, ₽ → number, обяз. — Скидка программы лояльности, ₽
+  - ~ ответ 200 application/json.[].nmId: integer, необяз. — Артикул WB → integer, обяз. — Артикул WB
+  - ~ ответ 200 application/json.[].officeId: integer, необяз. — ID склада. [На данный момент](/release-notes?id=570) может быть только `0` → integer, обяз. — ID склада. [На данный момент](/release-notes?id=570) может быть только `0`
+  - ~ ответ 200 application/json.[].originalDate: string, необяз. — Если был перерасчёт, это дата первоначального расчёта. Если перерасчёта не было, совпадает с `date` → string, обяз. — Если был перерасчёт, это дата первоначального расчёта. Если перерасчёта не было, совпадает с `date`
+  - ~ ответ 200 application/json.[].palletCount: number, необяз. — Количество паллет → number, обяз. — Количество паллет
+  - ~ ответ 200 application/json.[].palletPlaceCode: integer, необяз. — Код паллетоместа. [На данный момент](/release-notes?id=570) может быть только `0` → integer, обяз. — Код паллетоместа. [На данный момент](/release-notes?id=570) может быть только `0`
+  - ~ ответ 200 application/json.[].size: string, необяз. — Размер (`techSize` в карточке товара) → string, обяз. — Размер (`techSize` в карточке товара)
+  - ~ ответ 200 application/json.[].subject: string, необяз. — Предмет → string, обяз. — Предмет
+  - ~ ответ 200 application/json.[].tariffFixDate: string, необяз. — Дата фиксации тарифа → string, обяз. — Дата фиксации тарифа
+  - ~ ответ 200 application/json.[].tariffLowerDate: string, необяз. — Дата понижения тарифа → string, обяз. — Дата понижения тарифа
+  - ~ ответ 200 application/json.[].vendorCode: string, необяз. — Артикул продавца → string, обяз. — Артикул продавца
+  - ~ ответ 200 application/json.[].volume: number, необяз. — Объём товара → number, обяз. — Объём товара
+  - …ещё 3
+- `GET /api/v1/question` — Получить вопрос по ID (09-communications.yaml)
+- `GET /api/v1/questions` — Список вопросов (09-communications.yaml)
+- `GET /api/v1/questions/count` — Количество вопросов (09-communications.yaml)
+- `GET /api/v1/questions/count-unanswered` — Неотвеченные вопросы (09-communications.yaml)
+- `GET /api/v1/supplies/{ID}/package` — Упаковка поставки (07-orders-fbw.yaml)
+  - + ответ 200 application/json.[].packageId: string, необяз. — ID стикера упаковки
+  - ~ ответ 200 application/json.[].barcodes: array, необяз. — Список упакованных товаров → array, обяз. — Список упакованных товаров
+  - ~ ответ 200 application/json.[].packageCode: string, необяз. — Штрих-код упаковки → string, обяз. — Закодированное значение стикера упаковки
+  - ~ ответ 200 application/json.[].quantity: integer, необяз. — Суммарное количество товара в упаковке, шт → integer, обяз. — Суммарное количество товара в упаковке, шт
+- `GET /api/v1/warehouse_remains/tasks/{task_id}/download` — Получить отчёт (12-reports.yaml)
+  - ~ ответ 200 application/json.[].warehouses: array, необяз. — Остатки на складах и товары в пути. Будут в ответе только при ненулевом `quantity` → array, обяз. — Остатки на складах и товары в пути. Будут в ответе только при ненулевом `quantity`
+  - ~ ответ 200 application/json.[].warehouses[].quantity: integer, необяз. — Количество, шт. → integer, обяз. — Количество, шт.
+  - ~ ответ 200 application/json.[].warehouses[].warehouseName: string, необяз. — Название склада → string, обяз. — Название склада
+- `GET /api/v2/buffer/goods/task` — Детализация необработанной загрузки (02-items.yaml)
+- `GET /api/v2/buffer/tasks` — Состояние необработанной загрузки (02-items.yaml)
+- `GET /api/v2/history/goods/task` — Детализация обработанной загрузки (02-items.yaml)
+- `GET /api/v2/history/tasks` — Состояние обработанной загрузки (02-items.yaml)
+- `GET /api/v2/list/goods/filter` — Получить товары с ценами (02-items.yaml)
+- `GET /api/v2/list/goods/size/nm` — Получить размеры товара с ценами (02-items.yaml)
+- `GET /api/v2/nm-report/downloads/file/{downloadId}` — Получить отчёт (11-analytics.yaml)
+- `GET /api/v2/quarantine/goods` — Получить товары в карантине (02-items.yaml)
+- `GET /api/v3/orders` — Получить информацию о сборочных заданиях (03-orders-fbs.yaml)
+  - + ответ 200 application/json.orders[].isPickupPointShipmentAllowed: boolean, необяз. — Не используется
+  - ~ ответ 200 application/json.next: integer<int64>, необяз. — Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета д… → integer<int64>, обяз. — Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета д…
+  - ~ ответ 200 application/json.orders: array, необяз. → array, обяз.
+  - ~ ответ 200 application/json.orders[].address: object, необяз. — Точный адрес покупателя для доставки, если применимо. Из-за особенностей адреса некоторые поля могут быть пус… → object, обяз. — Точный адрес покупателя для доставки, если применимо. Из-за особенностей адреса некоторые поля могут быть пус…
+  - ~ ответ 200 application/json.orders[].address.fullAddress: string, необяз. — Адрес доставки → string, обяз. — Адрес доставки
+  - ~ ответ 200 application/json.orders[].address.latitude: number<float64>, необяз. — Широта → number<float64>, обяз. — Широта
+  - ~ ответ 200 application/json.orders[].address.longitude: number<float64>, необяз. — Долгота → number<float64>, обяз. — Долгота
+  - ~ ответ 200 application/json.orders[].article: string, необяз. — Артикул продавца → string, обяз. — Артикул продавца
+  - ~ ответ 200 application/json.orders[].cargoType: integer, необяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3 → integer, обяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3
+  - ~ ответ 200 application/json.orders[].chrtId: integer<uint64>, необяз. — ID размера товара в системе WB → integer<uint64>, обяз. — ID размера товара в системе WB
+  - ~ ответ 200 application/json.orders[].colorCode: string, необяз. — Код цвета (только для колеруемых товаров) → string, обяз. — Код цвета (только для колеруемых товаров)
+  - ~ ответ 200 application/json.orders[].comment: string, необяз. — Комментарий покупателя → string, обяз. — Комментарий покупателя
+  - ~ ответ 200 application/json.orders[].convertedCurrencyCode: integer<ISO 4217>, необяз. — Код валюты страны продавца → integer<ISO 4217>, обяз. — Код валюты страны продавца
+  - ~ ответ 200 application/json.orders[].convertedPrice: integer, необяз. — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предостав… → integer, обяз. — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предостав…
+  - ~ ответ 200 application/json.orders[].createdAt: string<date-time>, необяз. — Дата создания сборочного задания (RFC3339). Часовой пояс — UTC → string<date-time>, обяз. — Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
+  - ~ ответ 200 application/json.orders[].crossBorderType: integer<int32>, необяз. — Тип сборочного задания: - `0` — внутренняя поставка - `1` — трансграничная поставка; enum: 0, 1 → integer<int32>, обяз. — Тип сборочного задания: - `0` — внутренняя поставка - `1` — трансграничная поставка; enum: 0, 1
+  - ~ ответ 200 application/json.orders[].currencyCode: integer<ISO 4217>, необяз. — Код валюты продажи → integer<ISO 4217>, обяз. — Код валюты продажи
+  - ~ ответ 200 application/json.orders[].deliveryType: string, необяз. — Тип доставки: - `fbs` — доставка на склад Wildberries (FBS); enum: fbs → string, обяз. — Тип доставки: - `fbs` — доставка на склад Wildberries (FBS); enum: fbs
+  - ~ ответ 200 application/json.orders[].id: integer<int64>, необяз. — ID сборочного задания → integer<int64>, обяз. — ID сборочного задания
+  - ~ ответ 200 application/json.orders[].isZeroOrder: boolean, необяз. — Признак заказа товара с нулевым остатком: - `false` — заказ сделан на товар с ненулевым остатком - `true` — з… → boolean, обяз. — Признак заказа товара с нулевым остатком: - `false` — заказ сделан на товар с ненулевым остатком - `true` — з…
+  - …ещё 13
+- `GET /api/v3/orders/new` — Получить список новых сборочных заданий (03-orders-fbs.yaml)
+  - + ответ 200 application/json.orders[].userId: integer<uint64>, необяз. — ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](h…
+  - ~ ответ 200 application/json.orders: array, необяз. — Список новых сборочных заданий → array, обяз. — Список новых сборочных заданий
+  - ~ ответ 200 application/json.orders[].address: object, необяз. — Точный адрес покупателя для доставки, если применимо. Из-за особенностей адреса некоторые поля могут быть пус… → object, обяз. — Точный адрес покупателя для доставки.  Указывается только для продавцов из Турции, в остальных случаях возвра…
+  - ~ ответ 200 application/json.orders[].address.fullAddress: string, необяз. — Адрес доставки → string, обяз. — Адрес доставки
+  - ~ ответ 200 application/json.orders[].address.latitude: number<float64>, необяз. — Широта → number<float64>, обяз. — Широта
+  - ~ ответ 200 application/json.orders[].address.longitude: number<float64>, необяз. — Долгота → number<float64>, обяз. — Долгота
+  - ~ ответ 200 application/json.orders[].article: string, необяз. — Артикул продавца → string, обяз. — Артикул продавца
+  - ~ ответ 200 application/json.orders[].cargoType: integer, необяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3 → integer, обяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3
+  - ~ ответ 200 application/json.orders[].chrtId: integer<uint64>, необяз. — ID размера товара в системе WB → integer<uint64>, обяз. — ID размера товара в системе WB
+  - ~ ответ 200 application/json.orders[].colorCode: string, необяз. — Код цвета (только для колеруемых товаров) → string, обяз. — Код цвета (только для колеруемых товаров)
+  - ~ ответ 200 application/json.orders[].comment: string, необяз. — Комментарий покупателя → string, обяз. — Комментарий покупателя
+  - ~ ответ 200 application/json.orders[].convertedCurrencyCode: integer<ISO 4217>, необяз. — Код валюты страны продавца → integer<ISO 4217>, обяз. — Код валюты страны продавца
+  - ~ ответ 200 application/json.orders[].convertedFinalPrice: integer, необяз. — Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100. Предоставляется … → integer, обяз. — Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100. Предоставляется …
+  - ~ ответ 200 application/json.orders[].convertedPrice: integer, необяз. — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предостав… → integer, обяз. — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предостав…
+  - ~ ответ 200 application/json.orders[].createdAt: string<date-time>, необяз. — Дата создания сборочного задания (RFC3339) → string<date-time>, обяз. — Дата создания сборочного задания (RFC3339)
+  - ~ ответ 200 application/json.orders[].crossBorderType: integer<int32>, необяз. — Тип сборочного задания: - `0` — внутренняя поставка - `1` — трансграничная поставка; enum: 0, 1 → integer<int32>, обяз. — Тип сборочного задания: - `0` — внутренняя поставка - `1` — трансграничная поставка; enum: 0, 1
+  - ~ ответ 200 application/json.orders[].currencyCode: integer<ISO 4217>, необяз. — Код валюты продажи → integer<ISO 4217>, обяз. — Код валюты продажи
+  - ~ ответ 200 application/json.orders[].deliveryType: string, необяз. — Тип доставки: - `fbs` — доставка на склад Wildberries (FBS); enum: fbs → string, обяз. — Тип доставки: - `fbs` — доставка на склад Wildberries (FBS); enum: fbs
+  - ~ ответ 200 application/json.orders[].finalPrice: integer, необяз. — Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указа… → integer, обяз. — Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указа…
+  - ~ ответ 200 application/json.orders[].id: integer<int64>, необяз. — ID сборочного задания → integer<int64>, обяз. — ID сборочного задания
+  - …ещё 17
+- `GET /api/v3/supplies` — Получить список поставок (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.next: integer<int64>, необяз. — Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета д… → integer<int64>, обяз. — Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета д…
+  - ~ ответ 200 application/json.supplies: array, необяз. — Список поставок → array, обяз. — Список поставок
+  - ~ ответ 200 application/json.supplies[].cargoType: integer, необяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3 → integer, обяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3
+  - ~ ответ 200 application/json.supplies[].closedAt: string<date-time>, необяз. — Дата закрытия поставки (RFC3339) → string<date-time>, обяз. — Дата закрытия поставки (RFC3339)
+  - ~ ответ 200 application/json.supplies[].createdAt: string<date-time>, необяз. — Дата создания поставки (RFC3339) → string<date-time>, обяз. — Дата создания поставки (RFC3339)
+  - ~ ответ 200 application/json.supplies[].crossBorderType: integer<int32>, необяз. — Тип поставки: - `0` — внутренняя поставка - `1` — трансграничная поставка - `null` — значение отсутствует; enum: 0, 1 → integer<int32>, обяз. — Тип поставки: - `0` — внутренняя поставка - `1` — трансграничная поставка - `null` — значение отсутствует; enum: 0, 1
+  - ~ ответ 200 application/json.supplies[].destinationOfficeId: integer<int64>, необяз. — ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан → integer<int64>, обяз. — ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
+  - ~ ответ 200 application/json.supplies[].done: boolean, необяз. — Флаг закрытия поставки: - `true` — закрыта - `false` — открыта → boolean, обяз. — Флаг закрытия поставки: - `true` — закрыта - `false` — открыта
+  - ~ ответ 200 application/json.supplies[].id: string, необяз. — ID поставки → string, обяз. — ID поставки
+  - ~ ответ 200 application/json.supplies[].isB2b: boolean, необяз. — Признак B2B-продажи: - `true` — B2B-продажа - `false` — не B2B-продажа - `null` — признак отсутствует, сбороч… → boolean, обяз. — Признак B2B-продажи: - `true` — B2B-продажа - `false` — не B2B-продажа - `null` — признак отсутствует, сбороч…
+  - ~ ответ 200 application/json.supplies[].isPickupPointShipmentAllowed: boolean, необяз. — Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да → boolean, обяз. — Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
+  - ~ ответ 200 application/json.supplies[].name: string, необяз. — Наименование поставки → string, обяз. — Наименование поставки
+  - ~ ответ 200 application/json.supplies[].recommendedWhId: integer<int64>, необяз. — ID рекомендуемого склада для приёмки поставки для Москвы и МО.  Рекомендуется ближайший к покупателям склад, … → integer<int64>, обяз. — ID рекомендуемого склада для приёмки поставки для Москвы и МО.  Рекомендуется ближайший к покупателям склад, …
+  - ~ ответ 200 application/json.supplies[].scanDt: string<date-time>, необяз. — Дата сканирования поставки (RFC3339).Если `"scanDt":null`, поставка не сканировалась → string<date-time>, обяз. — Дата сканирования поставки (RFC3339).Если `"scanDt":null`, поставка не сканировалась
+  - ~ ответ 200 application/json.supplies[].shippingDt: string, необяз. — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD` → string, обяз. — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+  - ~ ответ 200 application/json.supplies[].shippingPointId: integer, необяз. — ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplie… → integer, обяз. — ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplie…
+  - ~ ответ 200 application/json.supplies[].shippingType: string, необяз. — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — достав…; enum: selfShipping, transportCompany → string, обяз. — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — достав…; enum: selfShipping, transportCompany
+  - ~ ответ 200 application/json.supplies[].spotAvailable: boolean, обяз. — Доступен ли СПОТ для этой поставки: - `true` — да. Используйте метод [получения данных СПОТ](./orders-fbs#tag… → boolean, обяз. — Доступен ли СПОТ для этой поставки: - `true` — да - `false` — нет
+  - ~ ответ 200 application/json.supplies[].waybillUuid: string, необяз. — ID ЭТрН — электронной транспортной накладной → string, обяз. — ID ЭТрН — электронной транспортной накладной. Обязателен при `"shippingType":"transportCompany"`
+- `GET /api/v3/supplies/orders/reshipment` — Получить все сборочные задания для повторной отгрузки (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.orders: array, необяз. — Список сборочных заданий → array, обяз. — Список сборочных заданий
+  - ~ ответ 200 application/json.orders[].orderID: any, необяз. — ID сборочного задания → any, обяз. — ID сборочного задания
+  - ~ ответ 200 application/json.orders[].supplyID: any, необяз. — ID поставки → any, обяз. — ID поставки
+- `GET /api/v3/supplies/{supplyId}` — Получить информацию о поставке (03-orders-fbs.yaml)
+  - + ответ 200 application/json.rejectDt: string<date-time>, необяз. — Дата и время отклонения поставки на складе в формате RFC3339
+  - + ответ 200 application/json.rejectReason: string, необяз. — Причина отклонения поставки на складе
+  - ~ ответ 200 application/json.cargoType: integer, необяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3 → integer, обяз. — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный т…; enum: 1, 2, 3
+  - ~ ответ 200 application/json.closedAt: string<date-time>, необяз. — Дата закрытия поставки (RFC3339) → string<date-time>, обяз. — Дата закрытия поставки (RFC3339)
+  - ~ ответ 200 application/json.createdAt: string<date-time>, необяз. — Дата создания поставки (RFC3339) → string<date-time>, обяз. — Дата создания поставки (RFC3339)
+  - ~ ответ 200 application/json.crossBorderType: integer<int32>, необяз. — Тип поставки: - `0` — внутренняя поставка - `1` — трансграничная поставка - `null` — значение отсутствует; enum: 0, 1 → integer<int32>, обяз. — Тип поставки: - `0` — внутренняя поставка - `1` — трансграничная поставка - `null` — значение отсутствует; enum: 0, 1
+  - ~ ответ 200 application/json.destinationOfficeId: integer<int64>, необяз. — ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан → integer<int64>, обяз. — ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
+  - ~ ответ 200 application/json.done: boolean, необяз. — Флаг закрытия поставки: - `true` — закрыта - `false` — открыта → boolean, обяз. — Флаг закрытия поставки: - `true` — закрыта - `false` — открыта
+  - ~ ответ 200 application/json.id: string, необяз. — ID поставки → string, обяз. — ID поставки
+  - ~ ответ 200 application/json.isB2b: boolean, необяз. — Признак B2B-продажи: - `true` — B2B-продажа - `false` — не B2B-продажа - `null` — признак отсутствует, сбороч… → boolean, обяз. — Признак B2B-продажи: - `true` — B2B-продажа - `false` — не B2B-продажа - `null` — признак отсутствует, сбороч…
+  - ~ ответ 200 application/json.isPickupPointShipmentAllowed: boolean, необяз. — Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да → boolean, обяз. — Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
+  - ~ ответ 200 application/json.name: string, необяз. — Наименование поставки → string, обяз. — Наименование поставки
+  - ~ ответ 200 application/json.recommendedWhId: integer<int64>, необяз. — ID рекомендуемого склада для приёмки поставки для Москвы и МО.  Рекомендуется ближайший к покупателям склад, … → integer<int64>, обяз. — ID рекомендуемого склада для приёмки поставки для Москвы и МО.  Рекомендуется ближайший к покупателям склад, …
+  - ~ ответ 200 application/json.scanDt: string<date-time>, необяз. — Дата сканирования поставки (RFC3339).Если `"scanDt":null`, поставка не сканировалась → string<date-time>, обяз. — Дата сканирования поставки (RFC3339).Если `"scanDt":null`, поставка не сканировалась
+  - ~ ответ 200 application/json.shippingDt: string, необяз. — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD` → string, обяз. — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+  - ~ ответ 200 application/json.shippingPointId: integer, необяз. — ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplie… → integer, обяз. — ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplie…
+  - ~ ответ 200 application/json.shippingType: string, необяз. — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — достав…; enum: selfShipping, transportCompany → string, обяз. — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — достав…; enum: selfShipping, transportCompany
+  - ~ ответ 200 application/json.spotAvailable: boolean, обяз. — Доступен ли СПОТ для этой поставки: - `true` — да. Используйте метод [получения данных СПОТ](./orders-fbs#tag… → boolean, обяз. — Доступен ли СПОТ для этой поставки: - `true` — да - `false` — нет
+  - ~ ответ 200 application/json.waybillUuid: string, необяз. — ID ЭТрН — электронной транспортной накладной → string, обяз. — ID ЭТрН — электронной транспортной накладной. Обязателен при `"shippingType":"transportCompany"`
+- `GET /api/v3/supplies/{supplyId}/barcode` — Получить QR-код поставки (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.barcode: string, необяз. — Закодированное значение стикера (ID поставки) → string, обяз. — Закодированное значение стикера (ID поставки)
+  - ~ ответ 200 application/json.file: string<byte>, необяз. — Полное представление стикера в заданном формате (кодировка base64) → string<byte>, обяз. — Полное представление стикера в заданном формате (кодировка base64)
+- `GET /api/v3/supplies/{supplyId}/trbx` — Получить список грузомест поставки (03-orders-fbs.yaml)
+  - + ответ 200 application/json.trbxes[].orders: array, обяз. — ID сборочных заданий грузоместа
+  - ~ ответ 200 application/json.trbxes: array, необяз. → array, обяз.
+  - ~ ответ 200 application/json.trbxes[].id: string, необяз. — ID грузоместа → string, обяз. — ID грузоместа
+- `GET /content/v2/cards/limits` — Лимиты карточек товаров (02-items.yaml)
+- `GET /content/v2/directory/colors` — Цвет (02-items.yaml)
+- `GET /content/v2/directory/kinds` — Пол (02-items.yaml)
+- `GET /content/v2/directory/seasons` — Сезон (02-items.yaml)
+- `GET /content/v2/directory/vat` — Ставка НДС (02-items.yaml)
+- `GET /content/v2/tags` — Список ярлыков (02-items.yaml)
+- `PATCH /adv/v0/auction/nms` — Изменение списка карточек товаров в кампаниях (08-promotion.yaml)
+- `PATCH /api/marketplace/v3/fbs/settings/autoreturns` — Обновить настройки автовозврата продавца (03-orders-fbs.yaml)
+- `PATCH /api/marketplace/v3/fbs/supplies/shipping-method` — Установить параметры отгрузки поставок (03-orders-fbs.yaml)
+  - ~ description: Метод устанавливает способ доставки, дату и пункт отгрузки у поставок. Параметры отгрузки нужно указать до пе… → Метод устанавливает способ доставки, дату и пункт отгрузки у поставок. Для доставки транспортной компанией `"…
+- `PATCH /api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer` — Перевести сборочные задания из доставки на сборку (03-orders-fbs.yaml)
+  - ~ ответ 200 application/json.transferredOrders: array, необяз. → array, обяз.
+- `PATCH /api/marketplace/v3/supplies/{supplyId}/orders` — Добавить сборочные задания к поставке (03-orders-fbs.yaml)
+- `PATCH /api/v1/feedbacks/answer` — Отредактировать ответ на отзыв (09-communications.yaml)
+- `PATCH /api/v1/questions` — Работа с вопросами (09-communications.yaml)
+- `PATCH /api/v3/dbw/orders/{orderId}/cancel` — Отменить сборочное задание (04-orders-dbw.yaml)
+  - ~ deprecated: нет → да
+  - ~ description: Метод отменяет [сборочное задание](/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в [статус](/openapi… → Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).  Лимит запросов на один пр…
+- `PATCH /api/v3/dbw/orders/{orderId}/confirm` — Перевести на сборку (04-orders-dbw.yaml)
+  - ~ deprecated: нет → да
+  - ~ description: Метод переводит [сборочное задание](/openapi/orders-dbw#tag/dbwAssemblyOrders) в [статус](/openapi/orders-dbw… → Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).  Лимит запросов на один пр…
+- `PATCH /api/v3/orders/{orderId}/cancel` — Отменить сборочное задание (03-orders-fbs.yaml)
+- `PATCH /api/v3/supplies/{supplyId}/deliver` — Передать поставку в доставку (03-orders-fbs.yaml)
+- …ещё 44
+
 ## 2026-11-09
 
 Источник: dev.wildberries.ru. Эндпоинтов: 307 → 310.

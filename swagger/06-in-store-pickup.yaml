@@ -5,9 +5,11 @@ info:
   description: |
     <div class="api-block">
 
-    Управление [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) и [идентификаторами маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers) Самовывоза.<br><br>
+    С помощью методов раздела Самовывоз вы можете:
+      - управлять [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders)
+      - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers)
 
-    Вы можете протестировать методы Самовывоза в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя
+    Протестировать методы Самовывоза вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя
 
     </div>
   version: instorepickup
@@ -22,7 +24,7 @@ tags:
     x-tagKey: inStorePickupAssemblyOrders
     x-description: |
       <div class="description_auth">
-        Для доступа к методам используйте <a href="/openapi/api-information#tag/authorization">токен</a> для категории <strong>Маркетплейс</strong>
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
       </div>
 
 
@@ -31,20 +33,20 @@ tags:
       </div>
 
 
-      Порядок работы:
-      1. [Получите новое сборочное задание](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew)
-      2. [Переведите его на сборку](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusConfirm)
-      3. После этого для задания становится доступной [информация по покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClient) (имя, телефон)
-      4. После сборки [сообщите, что сборочное задание готово к выдаче](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusPrepare)
-      5. После того как сборочное задание получит статус `Готово к выдаче`, вы можете проверить, [принадлежит ли это сборочное задание покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClientIdentity).
-      6. После доставки задания покупателю вам необходимо сообщить на наш сервер, что [заказ принят покупателем](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReceive) или что [покупатель отказался от заказа](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReject)
+      Порядок работы со сборочными заданиями Самовывоз:
+      1. Получите [новое](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew) сборочное задание.
+      1. Переведите его [на сборку](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusConfirm).
+      1. Получите [информацию о покупателе](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClient).
+      1. Сообщите, что сборочное задание [готово к выдаче](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusPrepare).
+      1. После того как сборочное задание получит статус `Готово к выдаче`, вы можете проверить, [принадлежит ли это сборочное задание покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClientIdentity).
+      1. Сообщите, что покупатель [принял](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReceive) заказ или [отказался](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReject) от него.
   - name: Идентификаторы маркировки Самовывоз
     x-displayName: Идентификаторы маркировки Самовывоз
     description: ''
     x-tagKey: inStorePickupLabelIdentifiers
     x-description: |
       <div class="description_auth">
-        Для доступа к методам используйте <a href="/openapi/api-information#tag/authorization">токен</a> для категории <strong>Маркетплейс</strong>
+        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
       </div>
 
 
@@ -53,7 +55,7 @@ tags:
       </div>
 
 
-      С помощью этих методов вы можете [получать](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDetails), [удалять](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDelete) и редактировать идентификаторы маркировки сборочных заданий:
+      С помощью методов этого подраздела вы можете [получать](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDetails), [удалять](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDelete) и редактировать идентификаторы маркировки сборочных заданий:
         - [Код маркировки Честного знака](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaSgtin)
         - [УИН](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaUin)
         - [IMEI](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaImei)
@@ -243,17 +245,13 @@ paths:
           - суммы к оплате покупателем с учетом всех скидок и кэшбека
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для всех методов <strong>получения и удаления идентификаторов маркировки Самовывоз</strong>:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий Самовывоз</strong>:
 
         | Период | Лимит | Интервал | Всплеск |
         | --- | --- | --- | --- |
         | 1 мин | 150 запросов | 400 мс | 20 запросов |
 
         Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.
-
-        <hr>
-
-        В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.
 
         </div>
       requestBody:
@@ -1517,6 +1515,7 @@ components:
       type: object
       required:
         - orderId
+        - isError
       properties:
         orderId:
           description: ID сборочного задания
@@ -1572,6 +1571,8 @@ components:
           nullable: false
     api.CheckedIdentity:
       type: object
+      required:
+        - ok
       properties:
         ok:
           type: boolean
@@ -1582,6 +1583,9 @@ components:
     Error:
       type: object
       nullable: false
+      required:
+        - code
+        - message
       properties:
         code:
           type: string
@@ -1609,6 +1613,8 @@ components:
         passcode: '4567'
     api.Error:
       type: object
+      required:
+        - code
       properties:
         code:
           type: string
@@ -1618,6 +1624,30 @@ components:
           type: string
     api.NewOrder:
       type: object
+      required:
+        - ddate
+        - salePrice
+        - requiredMeta
+        - article
+        - rid
+        - createdAt
+        - warehouseAddress
+        - orderCode
+        - payMode
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - finalPrice
+        - convertedPrice
+        - convertedFinalPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - isZeroOrder
+        - options
       properties:
         ddate:
           type: string
@@ -1760,6 +1790,8 @@ components:
         options:
           type: object
           description: Опции заказа
+          required:
+            - isB2b
           properties:
             isB2b:
               type: boolean
@@ -1769,6 +1801,8 @@ components:
                   - `true` — B2B-продажа
     api.NewOrders:
       type: object
+      required:
+        - orders
       properties:
         orders:
           type: array
@@ -1777,6 +1811,27 @@ components:
             $ref: '#/components/schemas/api.NewOrder'
     api.Order:
       type: object
+      required:
+        - article
+        - rid
+        - createdAt
+        - warehouseAddress
+        - orderCode
+        - payMode
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - finalPrice
+        - convertedPrice
+        - convertedFinalPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - isZeroOrder
+        - options
       properties:
         article:
           type: string
@@ -1913,6 +1968,8 @@ components:
         options:
           type: object
           description: Опции заказа
+          required:
+            - isB2b
           properties:
             isB2b:
               example: false
@@ -1923,6 +1980,11 @@ components:
                   - `true` — B2B-продажа
     api.OrderClientInfo:
       type: object
+      required:
+        - phone
+        - firstName
+        - orderID
+        - phoneCode
       properties:
         phone:
           type: string
@@ -1945,6 +2007,8 @@ components:
           description: Добавочный код
     api.OrderClientInfoResp:
       type: object
+      required:
+        - orders
       properties:
         orders:
           type: array
@@ -1952,6 +2016,9 @@ components:
             $ref: '#/components/schemas/api.OrderClientInfo'
     api.Orders:
       type: object
+      required:
+        - next
+        - orders
       properties:
         next:
           type: integer
@@ -2089,6 +2156,7 @@ components:
         - origin
         - requestId
         - title
+        - detail
       properties:
         detail:
           type: object
@@ -2108,6 +2176,9 @@ components:
           description: Заголовок ошибки
           example: IncorrectRequest
     api.BatchErrorResponse:
+      required:
+        - code
+        - detail
       properties:
         code:
           type: integer
@@ -2496,6 +2567,8 @@ components:
           description: Детали ошибки
     api.OrderStatusesV2:
       type: object
+      required:
+        - orders
       example:
         orders:
           - supplierStatus: confirm
@@ -2518,6 +2591,9 @@ components:
       type: object
       required:
         - orderId
+        - supplierStatus
+        - wbStatus
+        - errors
       properties:
         errors:
           description: Информация об ошибке
@@ -2587,6 +2663,7 @@ components:
                   required:
                     - decision
                     - key
+                    - value
                   properties:
                     key:
                       type: string

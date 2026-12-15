@@ -9,9 +9,11 @@ info:
 
     <div class="api-block">
 
-    Управление [сборочными заданиями](/openapi/dbs#tag/dbsAssemblyOrders) и [идентификаторами маркировки](/openapi/dbs#tag/dbsLabelIdentifiers) DBS (Delivery by Seller).<br><br>
+    С помощью методов раздела DBS (Delivery by Seller) вы можете:
+      - управлять [сборочными заданиями](/openapi/dbs#tag/dbsAssemblyOrders)
+      - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/dbs#tag/dbsLabelIdentifiers)
 
-    Вы можете протестировать методы DBS в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceDbs) для эмуляции действий пользователя
+    Протестировать методы DBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceDbs) для эмуляции действий пользователя
 
     </div>
   x-file-name: dbs
@@ -37,12 +39,12 @@ tags:
         Узнать больше о сборочных заданиях DBS можно в <a href="https://seller.wildberries.ru/instructions/material/A-108?goBackOption=prevRoute&categoryId=0fc94a39-22b1-4a54-8ef2-06dac1d8137b">справочном центре</a>
       </div>
 
-      Для работы со сборочными заданиями DBS:
-      1. [Получите новое сборочное задание](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) и сохраните его до перевода на сборку. Если вы не сохраните информацию о сборочном задании заранее, вы сможете получить ее только после завершения задания (отмены или продажи). Проверяйте [дату и время доставки](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersDeliveryDate).
-      2. [Переведите его на сборку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm).
-      3. После перевода на сборку для заказа становится доступной [информация о покупателе](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersClient) (имя, телефон).
-      4. [Переведите в доставку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver).
-      5. После доставки задания покупателю вам необходимо сообщить на наш сервер, что [сборочное задание принято](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) покупателем или, что [покупатель отказался от сборочного задания](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject).
+      Порядок работы со сборочными заданиями DBS:
+      1. Получите [новое](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) сборочное задание и сохраните информацию о нём до перевода на сборку. Если вы не сохраните данные, вы сможете получить их только после отмены или продажи заказа. Проверяйте [дату и время доставки](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersDeliveryDate).
+      1. Переведите сборочное задание [на сборку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm).
+      1. Получите [информацию о покупателе](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersClient).
+      1. Переведите сборочное задание [в доставку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver).
+      1. Сообщите, что покупатель [принял](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) заказ или [отказался](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject) от него.
   - name: Идентификаторы маркировки DBS
     x-displayName: Идентификаторы маркировки DBS
     description: ''
@@ -62,14 +64,14 @@ tags:
         Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>
       </div>
 
-      С помощью этих методов вы можете [получать](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails), [удалять](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDelete) и редактировать идентификаторы маркировки [сборочных заданий](./dbs#tag/dbsAssemblyOrders):
+      С помощью методов этого подраздела вы можете [получать](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails), [удалять](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDelete) и редактировать идентификаторы маркировки [сборочных заданий](./dbs#tag/dbsAssemblyOrders):
         - [Код маркировки Честного знака](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin)
         - [УИН](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaUin)
         - [IMEI](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei)
         - [GTIN](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaGtin)
         - [Номера ДТ и коды стран происхождения товара](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaCustomsDeclaration)
 
-      Заполнять идентификаторы маркировки сборочных заданий в песочнице необязательно
+      Заполнять идентификаторы маркировки сборочных заданий в песочнице необязательно.
 paths:
   /api/v3/dbs/orders/new:
     servers:
@@ -1541,7 +1543,7 @@ paths:
 
         <hr>
 
-        В песочнице — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.
+        В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.
 
         </div>
       requestBody:
@@ -2860,7 +2862,7 @@ components:
           type: integer
           description: |
             Добавочный код. <br>
-            Пустое значение `""` указывает, что код ещё не назначен
+            Значение `0` указывает, что код ещё не назначен
           example: 1234567
           nullable: false
         additionalPhoneCodes:

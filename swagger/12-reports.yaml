@@ -9,15 +9,16 @@ info:
 
     <div class="api-block">
 
-    С помощью этих методов вы можете получать [основные отчёты](/openapi/reports#tag/mainReports) и отчёты о:
-      1. [Остатках на складах](/openapi/reports#tag/warehousesInventoryReport)
-      2. [Товарах с обязательной маркировкой](/openapi/reports#tag/reportOnItemsWithMandatoryLabeling)
-      3. [Удержаниях](/openapi/reports#tag/retentionReports)
-      4. [Операциях при приёмке](/openapi/reports#tag/acceptanceExpenses)
-      5. [Платном хранении](/openapi/reports#tag/paidStorage)
-      6. [Доле бренда в продажах](/openapi/reports#tag/shareOfBrandInSales)
-      7. [Заблокированных карточках](/openapi/reports#tag/blockedItems)
-      8. [Возвратах и перемещении товаров](/openapi/reports#tag/returnsAndItemMovementReport)
+    С помощью методов этого раздела вы можете получать:
+      - [основные отчёты](/openapi/reports#tag/mainReports)
+      - отчёты об [остатках на складах](/openapi/reports#tag/warehousesInventoryReport)
+      - отчёты о [товарах с обязательной маркировкой](/openapi/reports#tag/reportOnItemsWithMandatoryLabeling)
+      - отчёты об [удержаниях](/openapi/reports#tag/retentionReports)
+      - отчёты о [операциях при приёмке](/openapi/reports#tag/acceptanceExpenses)
+      - отчёты о [платном хранении](/openapi/reports#tag/paidStorage)
+      - отчёты о [доле бренда в продажах](/openapi/reports#tag/shareOfBrandInSales)
+      - отчёты о [заблокированных карточках](/openapi/reports#tag/blockedItems)
+      - отчёты о [возвратах и перемещении товаров](/openapi/reports#tag/returnsAndItemMovementReport)
 
     </div>
   x-file-name: reports
@@ -33,9 +34,9 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Статистика</strong>
       </div>
 
-      Получение статистики по:
-        - [Заказам](./reports#tag/mainReports/operation/getV1SupplierOrders)
-        - [Продажам](./reports#tag/mainReports/operation/getV1SupplierSales)
+      С помощью методов этого подраздела можно получить статистику:
+        - по [заказам](./reports#tag/mainReports/operation/getV1SupplierOrders)
+        - по [продажам](./reports#tag/mainReports/operation/getV1SupplierSales)
 
       Основные отчёты можно сохранять в [формате таблиц](/knowledge-base/articles/019d49a4-650c-7b04-9596-ba441936f9d3).
   - name: Отчёт об остатках на складах
@@ -67,8 +68,6 @@ tags:
       <div class="description_important">
         Узнать больше об отчётах по товарам с обязательной маркировкой можно в <a href="https://seller.wildberries.ru/instructions/material/A-243?categoryId=5f2162c5-069b-416d-a4e1-48da2a76e6b0">справочном центре</a>
       </div>
-
-      Чтобы получить отчёт с [операциями по товарам с обязательной маркировкой](https://seller.wildberries.ru/analytics-reports/excise-report), воспользуйтесь [методом загрузки](./reports#tag/reportOnItemsWithMandatoryLabeling/operation/postV1AnalyticsExciseReport).
   - name: Отчёты об удержаниях
     x-displayName: Отчёты об удержаниях
     description: ''
@@ -82,12 +81,12 @@ tags:
         Узнать больше об отчётах об удержаниях можно в <a href="https://seller.wildberries.ru/instructions/material/A-247?categoryId=5f2162c5-069b-416d-a4e1-48da2a76e6b0">справочном центре</a>
       </div>
 
-      Методы загрузки отчётов об [удержаниях](https://seller.wildberries.ru/analytics-reports/dimensions-penalties):
-        1. [Удержания за занижение габаритов упаковки](./reports#tag/retentionReports/operation/getV1MeasurementPenalties)
-        2. [Замеры склада](./reports#tag/retentionReports/operation/getV1WarehouseMeasurements)
-        2. [Подмены и неверные вложения](./reports#tag/retentionReports/operation/getV1Deductions)
-        3. [Самовыкупы](./reports#tag/retentionReports/operation/getV1AnalyticsAntifraudDetails)
-        4. [Маркировка товара](./reports#tag/retentionReports/operation/getV1AnalyticsGoodsLabeling)
+      С помощью методов этого подраздела вы можете получить отчёты об [удержаниях](https://seller.wildberries.ru/analytics-reports/dimensions-penalties):
+        - за [занижение габаритов упаковки](./reports#tag/retentionReports/operation/getV1MeasurementPenalties)
+        - за [замеры склада](./reports#tag/retentionReports/operation/getV1WarehouseMeasurements)
+        - за [подмены и неверные вложения](./reports#tag/retentionReports/operation/getV1Deductions)
+        - за [самовыкупы](./reports#tag/retentionReports/operation/getV1AnalyticsAntifraudDetails)
+        - за [маркировку товара](./reports#tag/retentionReports/operation/getV1AnalyticsGoodsLabeling)
   - name: Операции при приёмке
     x-displayName: Операции при приёмке
     description: ''
@@ -118,20 +117,6 @@ tags:
         1. [Создайте отчёт](./reports#tag/paidStorage/operation/getV1PaidStorage).
         2. Дождитесь, когда отчёт будет готов. Вы можете [проверить статус](./reports#tag/paidStorage/operation/getV1PaidStorageTasksTaskIdStatus) готовности отчёта. Готовый отчёт хранится 2 часа, после чего его нельзя будет получить.
         3. [Получите отчёт](./reports#tag/paidStorage/operation/getV1PaidStorageTasksTaskIdDownload).
-  - name: Продажи по регионам
-    x-displayName: Продажи по регионам
-    description: ''
-    x-tagKey: salesByRegions
-    x-description: |
-      <div class="description_auth">
-        Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Аналитика</strong>
-      </div>
-
-      <div class="description_important">
-        Узнать больше об отчётах о продажах по регионам можно в <a href="https://seller.wildberries.ru/instructions/material/A-235?categoryId=5f2162c5-069b-416d-a4e1-48da2a76e6b0">справочном центре</a>
-      </div>
-
-      Чтобы получить отчёт о [продажах по регионам](https://seller.wildberries.ru/analytics-reports/region-sale), воспользуйтесь [методом загрузки](./reports#tag/salesByRegions/operation/getV1AnalyticsRegionSale).
   - name: Доля бренда в продажах
     x-displayName: Доля бренда в продажах
     description: ''
@@ -145,13 +130,11 @@ tags:
         Узнать больше об отчётах о доле бренда в продажах можно в <a href="https://seller.wildberries.ru/instructions/material/A-234?categoryId=5f2162c5-069b-416d-a4e1-48da2a76e6b0">справочном центре</a>
       </div>
 
-      Отчёты о [доле бренда продавца в продажах](https://seller.wildberries.ru/analytics-reports/brand-share).
+      Чтобы [получить](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShare) отчёт о [доле бренда продавца в продажах](https://seller.wildberries.ru/analytics-reports/brand-share), используйте методы:
+        - [бренды продавца](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareBrands)
+        - [родительские категории бренда](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareParentSubjects)
 
-      Для [получения отчёта](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShare) вам понадобятся:
-        1. [Названия брендов](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareBrands).
-        2. [ID категорий](./reports#tag/shareOfBrandInSales/operation/getV1AnalyticsBrandShareParentSubjects).
-
-      Можно получить отчёт максимум за 365 дней.
+      Можно получить отчёт максимум за 365 дней
   - name: Заблокированные карточки
     x-displayName: Заблокированные карточки
     description: ''
@@ -164,8 +147,6 @@ tags:
       <div class="description_important">
         Узнать больше об отчёте о заблокированных карточках можно в <a href="https://seller.wildberries.ru/instructions/material/hidden-items-report">справочном центре</a>
       </div>
-
-      [Метод](./reports#tag/blockedItems/operation/getV1AnalyticsBannedProducsBlocked) загрузки отчётов о [заблокированных карточках](https://seller.wildberries.ru/analytics-reports/banned-products)
   - name: Отчёт о возвратах и перемещении товаров
     x-displayName: Отчёт о возвратах и перемещении товаров
     description: ''
@@ -178,8 +159,6 @@ tags:
       <div class="description_important">
         Узнать больше об отчётах о возвратах и перемещении товаров можно в <a href="https://seller.wildberries.ru/instructions/material/returns-and-item-transfer-perort">справочном центре</a>
       </div>
-
-      Чтобы получить отчёт о [возвратах товаров](https://seller.wildberries.ru/return-transfer-reports), воспользуйтесь [методом загрузки](./reports#tag/returnsAndItemMovementReport/operation/getV1ItemReturns).
 paths:
   /api/v1/supplier/orders:
     servers:
@@ -729,6 +708,8 @@ paths:
               schema:
                 type: array
                 items:
+                  required:
+                    - warehouses
                   type: object
                   properties:
                     brand:
@@ -763,6 +744,9 @@ paths:
                       type: array
                       description: Остатки на складах и товары в пути. Будут в ответе только при ненулевом `quantity`
                       items:
+                        required:
+                          - warehouseName
+                          - quantity
                         type: object
                         properties:
                           warehouseName:
@@ -772,8 +756,7 @@ paths:
                           quantity:
                             type: integer
                             example: 134
-                            description: |
-                              Количество, шт.
+                            description: Количество, шт.
               example:
                 - brand: Wonderful
                   subjectName: Фотоальбомы
@@ -1428,6 +1411,14 @@ paths:
               schema:
                 type: array
                 items:
+                  required:
+                    - count
+                    - giCreateDate
+                    - incomeId
+                    - nmID
+                    - shkCreateDate
+                    - subjectName
+                    - total
                   type: object
                   properties:
                     count:
@@ -1711,7 +1702,7 @@ paths:
                   giId: 123456
                   chrtId: 1234567
                   size: '0'
-                  barcode: ''
+                  barcode: '2043628791644'
                   subject: Маски одноразовые
                   brand: 1000 Каталог
                   vendorCode: '567383'
@@ -1759,65 +1750,6 @@ paths:
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: paidStorage
-  /api/v1/analytics/region-sale:
-    servers:
-      - url: https://seller-analytics-api.wildberries.ru
-    get:
-      operationId: getV1AnalyticsRegionSale
-      x-readonly-method: true
-      deprecated: true
-      x-category: contentanalytics
-      security:
-        - HeaderApiKey: []
-      tags:
-        - Продажи по регионам
-      summary: Получить отчёт
-      description: |
-        Метод будет отключен [3 ноября](https://dev.wildberries.ru/release-notes?id=590).
-
-        <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
-
-
-        | Тип | Период | Лимит | Интервал | Всплеск |
-        | --- | --- | --- | --- | --- |
-        | Персональный | 10 сек | 1 запрос | 10 сек | 5 запросов |
-        | Сервисный | 10 сек | 1 запрос | 10 сек | 5 запросов |
-        | Базовый с секретом | 10 сек | 1 запрос | 10 сек | 5 запросов |
-        | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |
-        </div>
-      parameters:
-        - $ref: '#/components/parameters/DateFrom'
-        - $ref: '#/components/parameters/DateTo'
-      responses:
-        '200':
-          $ref: '#/components/responses/SuccessRegionSaleResponse'
-        '400':
-          description: Неправильный запрос
-          content:
-            application/problem+json:
-              schema:
-                $ref: '#/components/schemas/4XXResponse'
-              examples:
-                MissingDateTimeFrom:
-                  $ref: '#/components/examples/MissingDateTimeFrom'
-                MissingDateTimeTo:
-                  $ref: '#/components/examples/MissingDateTimeTo'
-                IncorrectDateTimeFrom:
-                  $ref: '#/components/examples/IncorrectDateTimeFrom'
-                IncorrectDateTimeTo:
-                  $ref: '#/components/examples/IncorrectDateTimeTo'
-                DateRangeExceeded:
-                  $ref: '#/components/examples/DateRangeExceeded'
-                DateRanges:
-                  $ref: '#/components/examples/DateRanges'
-        '401':
-          $ref: '#/components/responses/401'
-        '403':
-          $ref: '#/components/responses/403'
-        '429':
-          $ref: '#/components/responses/429'
-      x-tagKey: salesByRegions
   /api/v1/analytics/brand-share/brands:
     servers:
       - url: https://seller-analytics-api.wildberries.ru
@@ -2093,12 +2025,20 @@ paths:
           content:
             application/json:
               schema:
+                required:
+                  - report
                 type: object
                 properties:
                   report:
-                    description: Отчёт
                     type: array
+                    description: Отчёт
                     items:
+                      required:
+                        - brand
+                        - nmId
+                        - title
+                        - vendorCode
+                        - reason
                       type: object
                       properties:
                         brand:
@@ -2205,6 +2145,7 @@ paths:
           in: query
           schema:
             type: string
+            default: archive
             example: active
             enum:
               - active
@@ -2217,6 +2158,7 @@ paths:
           in: query
           schema:
             type: integer
+            default: 1000
             maximum: 1000
             minimum: 0
             format: date
@@ -2226,6 +2168,7 @@ paths:
           in: query
           schema:
             type: integer
+            default: 0
             format: date
             example: 3
           description: Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
@@ -2385,6 +2328,34 @@ components:
                 example: '0'
                 description: Размер
     OrdersItem:
+      required:
+        - date
+        - lastChangeDate
+        - warehouseName
+        - warehouseType
+        - countryName
+        - oblastOkrugName
+        - regionName
+        - supplierArticle
+        - nmId
+        - barcode
+        - category
+        - subject
+        - brand
+        - techSize
+        - incomeID
+        - isSupply
+        - isRealization
+        - totalPrice
+        - discountPercent
+        - spp
+        - finishedPrice
+        - priceWithDisc
+        - isCancel
+        - cancelDate
+        - sticker
+        - gNumber
+        - srid
       type: object
       properties:
         date:
@@ -2487,6 +2458,35 @@ components:
             Уникальный ID заказа.<br>
             Примечание для использующих API Маркетплейс: `srid` равен `rid` в ответах методов сборочных заданий.
     SalesItem:
+      required:
+        - date
+        - lastChangeDate
+        - warehouseName
+        - warehouseType
+        - countryName
+        - oblastOkrugName
+        - regionName
+        - supplierArticle
+        - nmId
+        - barcode
+        - category
+        - subject
+        - brand
+        - techSize
+        - incomeID
+        - isSupply
+        - isRealization
+        - totalPrice
+        - discountPercent
+        - spp
+        - paymentSaleAmount
+        - forPay
+        - finishedPrice
+        - priceWithDisc
+        - saleID
+        - sticker
+        - gNumber
+        - srid
       type: object
       properties:
         date:
@@ -2626,11 +2626,15 @@ components:
           - AM
           - RU
     ExciseReportResponse:
+      required:
+        - response
       type: object
       properties:
         response:
           $ref: '#/components/schemas/models.ExciseReportResponse'
     models.ExciseReportResponse:
+      required:
+        - data
       type: object
       properties:
         data:
@@ -2640,14 +2644,10 @@ components:
       items:
         type: object
         properties:
-          name:
+          barcode:
             type: string
-            description: Страна покупателя
-            example: Россия
-          price:
-            type: number
-            description: Цена товара, с НДС
-            example: 100
+            description: Баркод
+            example: '2038893425820'
           currency_name_short:
             type: string
             description: Валюта
@@ -2656,10 +2656,21 @@ components:
             type: string
             description: Код маркировки
             example: 0102900254680370215_Re/=lSbNiGD
-          barcode:
+          fiscal_doc_number:
+            type: integer
+            description: Номер фискального документа (чека полного расчёта), если есть
+            example: 12345678
+          fiscal_drive_number:
             type: string
-            description: Баркод
-            example: '2038893425820'
+            description: Номер фискального накопителя, если есть
+          fiscal_dt:
+            type: string
+            description: Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
+            example: '2024-01-01'
+          name:
+            type: string
+            description: Страна покупателя
+            example: Россия
           nm_id:
             type: integer
             description: Артикул WB
@@ -2672,17 +2683,10 @@ components:
                 * `1` — вывод из оборота
                 * `2` — возврат в оборот
             example: 1
-          fiscal_doc_number:
-            type: integer
-            description: Номер фискального документа (чека полного расчёта), если есть
-            example: 12345678
-          fiscal_dt:
-            type: string
-            description: Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
-            example: '2024-01-01'
-          fiscal_drive_number:
-            type: string
-            description: Номер фискального накопителя, если есть
+          price:
+            type: number
+            description: Цена товара, с НДС
+            example: 100
           rid:
             type: integer
             description: |
@@ -2837,6 +2841,15 @@ components:
               type: array
               description: Замеры
               items:
+                required:
+                  - nmId
+                  - subjectName
+                  - dimId
+                  - volume
+                  - width
+                  - length
+                  - height
+                  - photoUrls
                 type: object
                 properties:
                   nmId:
@@ -2933,11 +2946,35 @@ components:
     ResponsePaidStorage:
       type: array
       items:
+        required:
+          - date
+          - logWarehouseCoef
+          - officeId
+          - warehouse
+          - warehouseCoef
+          - giId
+          - chrtId
+          - size
+          - barcode
+          - subject
+          - brand
+          - vendorCode
+          - nmId
+          - volume
+          - calcType
+          - warehousePrice
+          - barcodesCount
+          - palletPlaceCode
+          - palletCount
+          - originalDate
+          - loyaltyDiscount
+          - tariffFixDate
+          - tariffLowerDate
         type: object
         properties:
           date:
             type: string
-            description: Дата, за которую был расчёт или перерасчёт
+            description: Дата расчёта или перерасчёта
           logWarehouseCoef:
             type: number
             description: Коэффициент логистики и хранения. [На данный момент](/release-notes?id=570) может быть только `0`
@@ -3030,11 +3067,16 @@ components:
           tariffFixDate: '2023-10-01'
           tariffLowerDate: '2023-11-01'
     GetTasksResponse:
+      required:
+        - data
       type: object
       properties:
         data:
           $ref: '#/components/schemas/GetTasksResponseData'
     GetTasksResponseData:
+      required:
+        - id
+        - status
       type: object
       properties:
         id:
@@ -3050,11 +3092,15 @@ components:
               * `purged` — отчёт удалён
               * `canceled` — отклонено
     CreateTaskResponse:
+      required:
+        - data
       type: object
       properties:
         data:
           $ref: '#/components/schemas/CreateTaskResponseData'
     CreateTaskResponseData:
+      required:
+        - taskId
       type: object
       properties:
         taskId:
@@ -3175,24 +3221,24 @@ components:
       value:
         count: 87
         report:
-          - sku: '1234567890'
-            brand: ''
-            completedDt: null
-            dstOfficeAddress: г. Клин (Московская область), улица Ленина, д. 8
-            dstOfficeId: 33
-            expiredDt: null
-            kiz: null
-            nmId: 987654321
-            orderDt: '2026-08-24'
-            orderId: 6789054321
-            readyToReturnDt: null
+          - sku: '2045928210177'
+            brand: TESHAMOLAK
+            completedDt: '2026-08-14 14:42:36'
+            dstOfficeAddress: Москва, Остаповский Проезд 5с2
+            dstOfficeId: 50100669
+            expiredDt: '2026-08-11 22:17:14'
+            kiz: 0104871647001288215KrIW!/.Tj:Ea
+            nmId: 529427009
+            orderDt: '2026-09-06'
+            orderId: 5662461427
+            readyToReturnDt: '2026-09-08 09:14:04'
             returnType: Возврат товара, который приехал по МП, продавцу
-            shkId: 987612345
+            shkId: 57583414023
             srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
             returnStatus: В пути в пвз
-            stickerId: '918273645'
-            subjectName: Вода питьевая
-            techSize: '0'
+            stickerId: '55393548680'
+            subjectName: Футболки
+            techSize: S
     DateFromFieldRequired:
       description: Ошибка в запросе
       value:
@@ -3551,76 +3597,26 @@ components:
             status: 429
             statusText: Too Many Requests
             timestamp: '2024-09-30T06:52:38Z'
-    SuccessRegionSaleResponse:
-      description: Успешно
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              report:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    cityName:
-                      type: string
-                      description: Населённый пункт
-                      example: деревня Суханово
-                    countryName:
-                      type: string
-                      description: Страна
-                      example: Россия
-                    foName:
-                      type: string
-                      description: Федеральный округ
-                      example: Центральный федеральный округ
-                    nmID:
-                      type: integer
-                      description: Артикул WB
-                      example: 177974431
-                    regionName:
-                      type: string
-                      description: Регион
-                      example: Московская область
-                    sa:
-                      type: string
-                      description: Артикул продавца
-                      example: '112233445566778899'
-                    saleInvoiceCostPrice:
-                      type: number
-                      format: float
-                      description: К перечислению за товар, ₽
-                      example: 592.11
-                    saleInvoiceCostPricePerc:
-                      type: number
-                      format: float
-                      description: Доля, %
-                      example: 43.0547333297454
-                    saleItemInvoiceQty:
-                      type: integer
-                      description: Выкупили, шт.
-                      example: 4
     SuccessTaskResponse:
       description: Успешно
       content:
         application/json:
           schema:
+            required:
+              - details
             type: object
             properties:
               details:
                 type: array
                 items:
+                  required:
+                    - currency
+                    - dateFrom
+                    - dateTo
+                    - nmID
+                    - sum
                   type: object
                   properties:
-                    nmID:
-                      type: integer
-                      description: Артикул WB
-                      example: 123456789
-                    sum:
-                      type: integer
-                      description: Сумма заказа
-                      example: 3540
                     currency:
                       type: string
                       description: Валюта заказа
@@ -3633,6 +3629,14 @@ components:
                       type: string
                       description: Конец отчётного периода
                       example: '2023-08-29'
+                    nmID:
+                      type: integer
+                      description: Артикул WB
+                      example: 123456789
+                    sum:
+                      type: integer
+                      description: Сумма заказа
+                      example: 3540
     SuccessSubstIncorAttachResponse:
       description: Успешно
       content:
@@ -3653,6 +3657,22 @@ components:
                     type: array
                     description: Удержания
                     items:
+                      required:
+                        - dtBonus
+                        - nmId
+                        - oldShkId
+                        - oldColor
+                        - oldSize
+                        - oldSku
+                        - oldVendorCode
+                        - newShkId
+                        - newColor
+                        - newSize
+                        - newSku
+                        - newVendorCode
+                        - bonusSumm
+                        - bonusType
+                        - photoUrls
                       type: object
                       properties:
                         dtBonus:
@@ -3729,11 +3749,21 @@ components:
       content:
         application/json:
           schema:
+            required:
+              - report
             type: object
             properties:
               report:
                 type: array
                 items:
+                  required:
+                    - amount
+                    - date
+                    - incomeId
+                    - nmID
+                    - photoUrls
+                    - shkID
+                    - sku
                   type: object
                   properties:
                     amount:
@@ -3767,9 +3797,9 @@ components:
                 incomeId: 18484008
                 nmID: 49434732
                 photoUrls:
-                  - https://static-basket-03.{{ .baseDomain }}/vol54/photo-fixation-violation-shk-excise/12345678900-1811460999-1.jpg
-                  - https://static-basket-03.{{ .baseDomain }}/vol54/photo-fixation-violation-shk-excise/12345678900-1811461000-2.jpg
-                  - https://static-basket-03.{{ .baseDomain }}/vol54/photo-fixation-violation-shk-excise/12345678900-1811461001-3.jpg
+                  - https://static-basket-03.wb.ru/vol54/photo-fixation-violation-shk-excise/12345678900-1811460999-1.jpg
+                  - https://static-basket-03.wb.ru/vol54/photo-fixation-violation-shk-excise/12345678900-1811461000-2.jpg
+                  - https://static-basket-03.wb.ru/vol54/photo-fixation-violation-shk-excise/12345678900-1811461001-3.jpg
                 shkID: 17346434621
                 sku: '4630153500834'
     SuccessBrandsResponse:
@@ -3777,6 +3807,8 @@ components:
       content:
         application/json:
           schema:
+            required:
+              - data
             type: object
             properties:
               data:
@@ -3803,12 +3835,17 @@ components:
       content:
         application/json:
           schema:
+            required:
+              - data
             type: object
             properties:
               data:
                 description: Категории бренда
                 type: array
                 items:
+                  required:
+                    - parentId
+                    - parentName
                   type: object
                   properties:
                     parentId:
@@ -3832,12 +3869,19 @@ components:
       content:
         application/json:
           schema:
+            required:
+              - report
             type: object
             properties:
               report:
                 description: Отчёт
                 type: array
                 items:
+                  required:
+                    - applyDate
+                    - brandRating
+                    - pricePercent
+                    - qtyPercent
                   type: object
                   properties:
                     applyDate:
